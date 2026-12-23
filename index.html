@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Guitar Theory Map V1.6</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Guitar Theory Map V1.7</title>
 <style>
 :root{color-scheme:dark;--bg:#111820;--panel:#1b2530;--control:#263441;--line:#465565;--text:#e9eff5;--muted:#afbfce;--active:#245f9b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:8px max(8px,env(safe-area-inset-right)) 12px max(8px,env(safe-area-inset-left))}
 h1{font-size:18px;margin:0;white-space:nowrap}small,.muted{color:var(--muted)}button,select{font:inherit;color:inherit;background:var(--control);border:1px solid var(--line);border-radius:7px;padding:7px 9px;touch-action:manipulation;min-height:32px}button.active{background:var(--active);border-color:#78baff}button:focus-visible,select:focus-visible{outline:2px solid #a2d5ff}button:disabled{opacity:.4}button.arrow{font-size:18px;font-weight:700;min-width:38px;padding:3px 9px}.row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.header{justify-content:space-between;margin-bottom:6px}.control{display:flex;align-items:center;gap:3px;white-space:nowrap}.keyname{font-size:16px;min-width:73px;text-align:center;line-height:1.05}.keyname small{display:block;font-size:10px;font-weight:normal}.control label{color:var(--muted);font-size:11px}.chords{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:5px 0}.chords button{font-weight:bold;padding:4px 1px;min-width:0;line-height:1.15}.chords small{display:block;font-size:10px;font-weight:normal}.panel{background:var(--panel);border-radius:10px;padding:7px;margin-top:5px;min-width:0}.workspace{display:grid;gap:5px}.legend{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.chip{padding:4px 6px;border-radius:5px;color:white;font-weight:bold}.tools{margin:5px 0;gap:4px}.tools button{font-size:12px;padding:5px 6px;min-height:29px}.tools .zoomlab{min-width:33px;text-align:center;font-size:11px;color:var(--muted)}#board{overflow:auto;max-width:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;max-height:min(65vh,560px)}#board svg{display:block;max-width:none;height:auto;margin:0;flex-shrink:0}table{width:100%;border-collapse:collapse;text-align:center;font-size:13px}td,th{padding:5px 2px;border-bottom:1px solid #354351;white-space:nowrap}tr[data-i]{cursor:pointer}tr.sel{background:var(--active)}.tablepanel{overflow:auto}.progress{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:5px 0}.progress select{max-width:100%;flex:0 1 auto;min-width:120px}.sequence{display:flex;align-items:center;gap:3px;flex:1 1 200px;min-width:0;overflow-x:auto}.sequence button{padding:3px 8px;line-height:1.1;min-width:42px;white-space:nowrap}.sequence small{display:block;font-size:10px}.sequence .sep{color:#718296;font-size:11px}.freebar{margin:5px 0}.hidden,[hidden]{display:none!important}.hint{font-size:10px;display:block;margin-top:4px}.mode{font-size:12px}.mode.active{border-color:#78baff}.progress .arrow{min-width:32px;font-size:16px}
 @media(orientation:landscape){main{max-width:none;padding-top:3px}h1{font-size:14px}.header{gap:5px;margin-bottom:2px}.header button,.header select{min-height:30px;padding:3px 6px}.chords{margin:3px 0}.chords button{min-height:32px;padding:3px 1px;font-size:13px}.progress{margin:3px 0;flex-wrap:nowrap;font-size:12px}.progress select{min-height:30px;max-width:38%;padding:3px 5px}.sequence button{min-height:30px}.workspace{grid-template-columns:minmax(0,1fr) minmax(145px,24%);align-items:start}.panel{margin-top:2px;padding:5px}.tools{margin:3px 0}.legend{font-size:12px}.chip{padding:3px 5px}.tablepanel table{font-size:11px}.tablepanel td,.tablepanel th{padding:4px 1px}#board{max-height:var(--board-limit,45vh)}.freebar{margin:3px 0}.hint{font-size:10px}} 
 
-/* V1.6: Keep key changes away from chord and progression navigation. */
+/* V1.7: Keep key changes away from chord and progression navigation. */
 .workspace{grid-template-columns:minmax(0,1fr);grid-template-areas:"key" "practice" "table";align-items:start;gap:7px}
 .practice{grid-area:practice;min-width:0}
 .keypanel{grid-area:key;border:1px solid #445b6e;background:#20303e;min-width:0}
@@ -31,7 +31,7 @@ h1{font-size:18px;margin:0;white-space:nowrap}small,.muted{color:var(--muted)}bu
   .progress .arrow,.freebar .arrow{min-height:36px}
   .chords button{min-height:36px}
 }
-/* V1.6: independent rhythm view; global transport works in theory view too. */
+/* V1.7: independent rhythm view; global transport works in theory view too. */
 .header{align-items:center;gap:6px}
 .header .viewtabs{display:flex;gap:3px}
 .header .viewtabs button{min-height:36px;font-size:12px;padding:5px 8px}
@@ -73,27 +73,43 @@ h1{font-size:18px;margin:0;white-space:nowrap}small,.muted{color:var(--muted)}bu
 @media(orientation:portrait){.header{justify-content:flex-start}.metromini{margin-left:0;width:100%}.rhythmgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.rhythmview{padding:10px}.rhythmstroke{height:58px}.rhythmtop{gap:8px}}
 @media(orientation:landscape){.header .viewtabs button,.metromini button,#metroBpm{min-height:32px}.rhythmview{padding:8px;gap:7px}.rhythmtop{gap:9px}.rhythmtop select{min-height:32px;padding:4px 8px;font-size:13px}.rhythmstroke{height:48px;font-size:25px}.rhythmbeat{padding:4px}.rhythmnote{font-size:12px}.rhythmtempo{max-width:590px}.rhythmgrid{gap:5px}}
 @media(max-width:370px){.rhythmgrid{gap:4px}.rhythmbeat{padding:4px}.rhythmstroke{font-size:22px}.metrodots{gap:3px}}
+
+/* Keep full progression visible beneath the key, including all eight Canon steps. */
+#progress.sideprogress{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;margin:8px 0 0;padding-top:7px;border-top:1px solid #4a6072;min-width:0}
+.sideprogress label{font-size:11px;color:#c8d8e5;font-weight:600}
+.sideprogress #preset{width:100%;max-width:none;min-width:0;min-height:34px;font-size:12px;padding:5px}
+.sideprogress #sequence{display:block;overflow:visible;min-width:0}
+.sideprogress #sequence.has-sequence{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.sideprogress #sequence button{min-width:0;min-height:38px;padding:4px 1px;font-size:clamp(10px,1.65vw,13px);white-space:normal;overflow-wrap:anywhere;line-height:1.15}
+.sideprogress #sequence small{font-size:10px}
+.sideprogress .stepnav{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:5px;text-align:center}
+.sideprogress .stepnav button{min-width:0;min-height:35px;font-size:20px;padding:2px 6px}
+#stepCount{font-size:12px;color:#c8d8e5;font-variant-numeric:tabular-nums}
+.rhythmreference{display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:#c7d8e4;font-size:12px}
+.rhythmreference a{color:#a8d9ff;text-underline-offset:2px}
+.rhythmtop>div:first-child{min-width:0;max-width:100%}.rhythmtop #rhythmPattern{max-width:100%;width:100%}
+@media(orientation:landscape){.workspace{grid-template-columns:minmax(0,1fr) minmax(185px,27%)}.sideprogress #sequence button{min-height:34px}.sideprogress .stepnav button{min-height:32px}.sideprogress #preset{min-height:30px}}
 </style></head><body><main>
-<header class="row header"><h1>Guitar Theory Map <small>V1.6</small></h1><div class="viewtabs"><button id="showTheory" class="active" aria-pressed="true">指板</button><button id="showRhythm" aria-pressed="false">リズム</button></div><button id="mode" class="mode">ダイアトニック</button><div class="metromini" aria-label="メトロノーム"><button id="metroMinus" aria-label="BPMを5下げる">−</button><input id="metroBpm" type="number" min="40" max="200" inputmode="numeric" aria-label="BPM" value="90"><button id="metroPlus" aria-label="BPMを5上げる">＋</button><span class="metro-unit">BPM</span><div id="metroDots" class="metrodots" aria-hidden="true"><span class="metrodot" data-dot="0"></span><span class="metrodot" data-dot="1"></span><span class="metrodot" data-dot="2"></span><span class="metrodot" data-dot="3"></span></div><button id="metroToggle" aria-label="メトロノーム再生・停止" aria-pressed="false">▶ 再生</button></div></header>
+<header class="row header"><h1>Guitar Theory Map <small>V1.7</small></h1><div class="viewtabs"><button id="showTheory" class="active" aria-pressed="true">指板</button><button id="showRhythm" aria-pressed="false">リズム</button></div><button id="mode" class="mode">ダイアトニック</button><div class="metromini" aria-label="メトロノーム"><button id="metroMinus" aria-label="BPMを5下げる">−</button><input id="metroBpm" type="number" min="40" max="200" inputmode="numeric" aria-label="BPM" value="90"><button id="metroPlus" aria-label="BPMを5上げる">＋</button><span class="metro-unit">BPM</span><div id="metroDots" class="metrodots" aria-hidden="true"><span class="metrodot" data-dot="0"></span><span class="metrodot" data-dot="1"></span><span class="metrodot" data-dot="2"></span><span class="metrodot" data-dot="3"></span></div><button id="metroToggle" aria-label="メトロノーム再生・停止" aria-pressed="false">▶ 再生</button></div></header>
 <div id="theoryWorkspace" class="workspace"><div class="practice">
 <div id="chords" class="chords" aria-label="ダイアトニックコード"></div>
-<div id="progress" class="progress"><select id="preset" aria-label="定番コード進行"></select><button id="prevStep" class="arrow" aria-label="前のコード">‹</button><div class="sequence" id="sequence"></div><button id="nextStep" class="arrow" aria-label="次のコード">›</button></div>
+
 <div id="freebar" class="row freebar" hidden><label>コード</label><button id="rootPrev" class="arrow" aria-label="コードのルートを半音下げる">‹</button><strong class="keyname" id="freeRoot"></strong><button id="rootNext" class="arrow" aria-label="コードのルートを半音上げる">›</button><button id="freeQuality" aria-label="コードの種類を切り替える"></button><small>任意のコード・キーと独立</small></div>
 <section class="panel boardpanel"><div id="legend" class="legend"></div>
 <div class="row tools"><button id="scale">スケール重ね表示</button><button id="type">トライアド</button><button id="degree">音名</button><button id="jump0">0F</button><button id="jump12">12F</button><button id="minus" aria-label="縮小">−</button><button id="fit">画面に合わせる</button><button id="plus" aria-label="拡大">＋</button><span id="zoomLabel" class="zoomlab"></span></div>
 <div id="board"></div><small class="hint">0–22F スライド · 赤 R / 青 3rd / 緑 5th / 紫 7th / 灰 キースケール</small></section></div>
-<section class="panel keypanel" aria-label="キー設定"><div class="keytop"><span>キー設定</span><button id="quality">Major</button></div><div class="control keycontrol"><button class="arrow" id="keyPrev" aria-label="キーを半音下げる">‹</button><strong class="keyname" id="keyName"></strong><button class="arrow" id="keyNext" aria-label="キーを半音上げる">›</button></div></section>
+<section class="panel keypanel" aria-label="キー設定"><div class="keytop"><span>キー設定</span><button id="quality">Major</button></div><div class="control keycontrol"><button class="arrow" id="keyPrev" aria-label="キーを半音下げる">‹</button><strong class="keyname" id="keyName"></strong><button class="arrow" id="keyNext" aria-label="キーを半音上げる">›</button></div><div id="progress" class="progress sideprogress"><label for="preset">コード進行</label><select id="preset" aria-label="定番コード進行"></select><div id="sequence" class="sequence"></div><div class="stepnav"><button id="prevStep" class="arrow" aria-label="前のコード">‹</button><span id="stepCount" aria-live="polite">—</span><button id="nextStep" class="arrow" aria-label="次のコード">›</button></div></div></section>
 <section class="panel tablepanel"><table><thead><tr><th>度数</th><th>コード</th><th>R</th><th>3rd</th><th>5th</th><th id="seventhHead" hidden>7th</th></tr></thead><tbody id="table"></tbody></table></section></div>
 <section id="rhythmView" class="panel rhythmview" hidden aria-label="リズム練習">
   <div class="rhythmtop">
-    <div><label for="rhythmPattern">練習パターン（4/4）</label><select id="rhythmPattern"></select></div>
-    <div><label for="metroSub">クリック</label><select id="metroSub"><option value="beat">4分音符</option><option value="sub">細分音符</option></select></div>
+    <div><label for="rhythmPattern">参考曲・ストローク練習（4/4）</label><select id="rhythmPattern"></select></div>
+    <div><label for="metroSub">再生音</label><select id="metroSub"><option value="beat">4分音符</option><option value="sub">細分音符</option><option value="guide">ストロークガイド</option></select></div>
     <div class="rhythmvolume"><label for="metroVolume">音量</label><input id="metroVolume" type="range" min="0" max="100" value="65"></div>
   </div>
   <div class="rhythmcontext"><small id="rhythmContext"></small><button id="rhythmRecommended" hidden>進行に合うパターン</button></div>
   <div id="rhythmGrid" class="rhythmgrid"></div>
   <div class="rhythmfoot"><span>↓ ダウン　↑ アップ　× ミュート　— 空振り・休符</span><span>下線：アクセント　点灯：現在位置</span></div>
-  <p id="rhythmNote" class="rhythmnote"></p>
+  <p id="rhythmNote" class="rhythmnote"></p><div class="rhythmreference" id="rhythmReference" hidden></div>
   <div class="rhythmtempo"><label for="tempoSlider">テンポ</label><input type="range" id="tempoSlider" min="40" max="200" step="1" value="90"><strong id="tempoLarge">90 BPM</strong></div>
   <div id="metroStatus" role="status" class="muted rhythmstatus"></div>
 </section>
@@ -120,8 +136,8 @@ function render(){const data=info(),p=currentPreset(),free=state.mode==='free';i
 $('keyName').innerHTML=rootLabel(state.key,data.root);$('quality').textContent=state.quality==='major'?'Major':'Minor';$('mode').textContent=free?'自由コード':'ダイアトニック';$('mode').classList.toggle('active',free);
 $('chords').innerHTML=data.chords.map((n,i)=>'<button data-i="'+i+'" class="'+(!free&&i===state.selected?'active':'')+'"><small>'+data.roman[i]+'</small>'+n+'</button>').join('');
 $('progress').hidden=free;$('freebar').hidden=!free;$('preset').innerHTML='<option value="">定番コード進行を選ぶ</option>'+presets[state.quality].map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join('');$('preset').value=p?p[0]:'';$('prevStep').disabled=$('nextStep').disabled=!p;
-$('sequence').innerHTML=p?p[2].map((i,j)=>(j?'<span class="sep">→</span>':'')+'<button data-step="'+j+'" class="'+(j===state.step?'active':'')+'"><small>'+data.roman[i]+'</small>'+data.chords[i]+'</button>').join(''):'<small>進行を選択すると順番に切替できます</small>';
-if(p){const active=$('sequence').querySelector('.active');if(active){const box=$('sequence');const a=active.getBoundingClientRect(),b=box.getBoundingClientRect();if(a.left<b.left)box.scrollLeft+=a.left-b.left;else if(a.right>b.right)box.scrollLeft+=a.right-b.right}}
+$('sequence').innerHTML=p?p[2].map((i,j)=>'<button data-step="'+j+'" class="'+(j===state.step?'active':'')+'"><small>'+data.roman[i]+'</small>'+data.chords[i]+'</button>').join(''):'<small>進行を選択すると順番に切替できます</small>';
+$('stepCount').textContent=p?(state.step+1)+' / '+p[2].length:'—';$('sequence').classList.toggle('has-sequence',!!p);
 $('freeRoot').innerHTML=rootLabel(state.freeRoot,chromatic[state.freeRoot]);$('freeQuality').textContent=(state.seventh?free7Types[state.free7Type]:freeTypes[state.freeType])[0];
 $('seventhHead').hidden=!state.seventh;$('table').innerHTML=data.chords.map((n,i)=>'<tr data-i="'+i+'" class="'+(!free&&i===state.selected?'sel':'')+'"><td>'+data.roman[i]+'</td><td>'+n+'</td>'+data.indices(i).map(j=>'<td>'+data.notes[j]+'</td>').join('')+'</tr>').join('');
 $('legend').innerHTML='<strong>'+c.name+'</strong>'+c.notes.map((n,i)=>'<span class="chip" style="background:'+colors[i]+'">'+c.deg[i]+' : '+n+'</span>').join('');
@@ -151,25 +167,38 @@ const rhythmPatterns=[
  {id:'shuffle',name:'シャッフル・3連系',sub:3,notes:['↓','—','↑','↓','—','↑','↓','—','↑','↓','—','↑'],accent:[3,9],bpm:85,desc:'1拍を3分割した最初と最後を鳴らす。長短の跳ねる感覚を練習。'},
  {id:'quarter',name:'4分音符・拍の確認',sub:1,notes:['↓','↓','↓','↓'],accent:[1,3],bpm:80,desc:'各拍で1回弾く。まずは拍を安定させ、2・4拍のアクセントをつける。'}
 ];
-const rhythmSuggestions={basic:'basic8',pop:'pop8',minorpop:'cut16',royal:'pop8',fifties:'shuffle',circle:'shuffle',canon:'arp8',altpop:'down8',minbasic:'basic8',minpop:'down8',minloop:'down8',mincircle:'shuffle'};
+// Song-inspired one-bar exercises, not transcriptions of the recordings.
+rhythmPatterns.push(
+ {id:'song_twist',name:'Twist and Shout – ロックンロール',song:'The Beatles「Twist and Shout」',sub:2,notes:['↓','↑','↓','—','↓','↑','↓','↑'],accent:[2,6],bpm:100,desc:'明るいロックンロールの跳ねと2・4拍の強調を意識。',url:'https://goodguitarist.com/youtube-post/twist-and-shout-the-beatles-guitar-tutorial/'},
+ {id:'song_let',name:'Let It Be – バラード',song:'The Beatles「Let It Be」',sub:2,notes:['↓','—','↓','—','↓','—','↓','↑'],accent:[0,4],bpm:70,desc:'4分のダウンを主体に、最後だけアップを入れる簡単なギター伴奏。原曲のピアノ伴奏をギターで練習するときの例。',url:'https://www.martyschwartzguitar.com/let-it-be-beatles-guitar-lesson/'},
+ {id:'song_aimyon',name:'君はロックを聴かない – 16ビート',song:'あいみょん「君はロックを聴かない」',sub:4,notes:['↓','—','↓','↑','×','↑','↓','—','↓','↑','—','↑','↓','—','↓','↑'],accent:[4,12],bpm:85,desc:'歌ものの16ビート。空振りと軽いミュートで流れを作る初級アレンジ。',url:'https://blog.sound-time.com/2022/12/blog-post_29.html'},
+ {id:'song_wild',name:'Get Wild – 疾走感のある8分',song:'TM NETWORK「Get Wild」',sub:2,notes:['↓','↓','↓','↓','↓','↓','↓','↓'],accent:[0,4],bpm:110,desc:'シンセ系のビートをギターで刻む練習用。軽いブリッジミュートから始める。'},
+ {id:'song_stand',name:'Stand By Me – ソウル',song:'Ben E. King「Stand By Me」',sub:2,notes:['↓','—','×','↑','—','↑','↓','↑'],accent:[2,6],bpm:95,desc:'ミュートと裏拍を使うソウル風の簡略伴奏。',url:'https://goodguitarist.com/youtube-post/stand-by-me-guitar-tutorial-ben-e-king/'},
+ {id:'song_leaves',name:'枯葉 – ジャズ伴奏',song:'Autumn Leaves（枯葉）',sub:3,notes:['↓','—','—','↓','—','—','↓','—','—','↓','—','—'],accent:[3,9],bpm:85,desc:'4分の短いコードを刻むジャズ伴奏の基礎。2・4拍を感じ、3連のグリッドでスウィングを意識。',url:'https://www.jazzguitar.be/blog/autumn-leaves-chords/'},
+ {id:'song_canon',name:'パッヘルベルのカノン – アルペジオ',song:'パッヘルベル「カノン」',sub:2,notes:['低','中','高','中','低','中','高','中'],accent:[0,4],bpm:70,desc:'原曲は弦楽曲。ギターでコードの構成音を順に弾く練習用の分散和音。'},
+ {id:'song_zen',name:'前前前世 – ポップロック',song:'RADWIMPS「前前前世」',sub:2,notes:['↓','↓','↓','↑','↓','↓','↓','↑'],accent:[2,6],bpm:115,desc:'疾走感のあるロックを想定した簡易ストローク。低音弦のダウンを中心に刻む。'},
+ {id:'song_zombie',name:'Zombie – オルタナロック',song:'The Cranberries「Zombie」',sub:2,notes:['↓','—','↓','↑','↓','—','↓','↑'],accent:[0,4],bpm:80,desc:'低音をしっかり鳴らすロック伴奏の基本練習。'},
+ {id:'song_watch',name:'All Along the Watchtower – ロック',song:'Bob Dylan「All Along the Watchtower」',sub:2,notes:['↓','↑','↓','—','↓','↑','↓','—'],accent:[2,6],bpm:90,desc:'短調の循環を歯切れよく弾く練習。'}
+);
+const rhythmSuggestions={basic:'song_twist',pop:'song_let',minorpop:'song_wild',royal:'song_aimyon',fifties:'song_stand',circle:'song_leaves',canon:'song_canon',altpop:'song_zen',minbasic:'basic8',minpop:'song_zombie',minloop:'song_watch',mincircle:'shuffle'};
 let rhythmPrefs={bpm:90,pattern:'basic8',click:'beat',volume:65};
 try{Object.assign(rhythmPrefs,JSON.parse(localStorage.getItem('gtmRhythm1'))||{})}catch(e){}
 function clampBpm(x){return Math.max(40,Math.min(200,Math.round(Number(x)||90)))}
-rhythmPrefs.bpm=clampBpm(rhythmPrefs.bpm);rhythmPrefs.volume=Math.max(0,Math.min(100,Number(rhythmPrefs.volume)||0));if(!rhythmPatterns.some(p=>p.id===rhythmPrefs.pattern))rhythmPrefs.pattern='basic8';if(rhythmPrefs.click!=='sub')rhythmPrefs.click='beat';
-let rhythmOpen=false,audioCtx=null,metroMaster=null,metroRunning=false,metroPending=false,generation=0,schedulerId=null,paintId=null,startAt=0,nextAt=0,nextSlot=0,playingUnit=0,playingSub=1,activeClickSources=new Set(),lastSlot=-1;
+rhythmPrefs.bpm=clampBpm(rhythmPrefs.bpm);rhythmPrefs.volume=Math.max(0,Math.min(100,Number(rhythmPrefs.volume)||0));if(!rhythmPatterns.some(p=>p.id===rhythmPrefs.pattern))rhythmPrefs.pattern='basic8';if(!['beat','sub','guide'].includes(rhythmPrefs.click))rhythmPrefs.click='beat';
+let lastSuggestedPreset=null,rhythmOpen=false,audioCtx=null,metroMaster=null,metroRunning=false,metroPending=false,generation=0,schedulerId=null,paintId=null,startAt=0,nextAt=0,nextSlot=0,playingUnit=0,playingSub=1,activeClickSources=new Set(),lastSlot=-1;
 const pattern=()=>rhythmPatterns.find(p=>p.id===rhythmPrefs.pattern)||rhythmPatterns[0];
 function saveRhythm(){try{localStorage.setItem('gtmRhythm1',JSON.stringify(rhythmPrefs))}catch(e){}}
 function metroMessage(s){$('metroStatus').textContent=s;$('metroToggle').title=s||'クリックを再生・停止'}
 function drawRhythm(){const p=pattern(),pr=currentPreset(),rec=pr&&rhythmSuggestions[pr[0]];
  $('rhythmPattern').value=p.id;$('metroBpm').value=rhythmPrefs.bpm;$('tempoSlider').value=rhythmPrefs.bpm;$('tempoLarge').textContent=rhythmPrefs.bpm+' BPM';$('metroSub').value=rhythmPrefs.click;$('metroVolume').value=rhythmPrefs.volume;
  $('rhythmContext').textContent=pr?'選択中の進行：'+pr[1]+'（練習用パターン）':'定番進行を選ぶと、おすすめのパターンを表示できます。';
- $('rhythmRecommended').hidden=!rec;$('rhythmRecommended').textContent=rec?'おすすめ：'+rhythmPatterns.find(x=>x.id===rec).name:'';
- $('rhythmNote').textContent=p.desc+'　※原曲の奏法を再現した譜面ではありません。';
+ $('rhythmRecommended').hidden=!rec;$('rhythmRecommended').textContent=rec?'参考曲：'+(rhythmPatterns.find(x=>x.id===rec).song||rhythmPatterns.find(x=>x.id===rec).name):'';
+ $('rhythmNote').textContent=p.desc+'　※原曲の完全コピーではなく、練習用の1小節です。';const ref=$('rhythmReference');ref.hidden=!p.song;ref.textContent=p.song?'参考曲：'+p.song:'';if(p.url){const a=document.createElement('a');a.href=p.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='奏法の参考レッスン';ref.appendChild(a)}
  const c=p.sub===4?['','e','&','a']:p.sub===3?['','trip','let']:p.sub===2?['','&']:[''];
  $('rhythmGrid').innerHTML=Array.from({length:4},(_,b)=>'<div class="rhythmbeat" data-beat="'+b+'"><div class="rhythmbeathead">'+(b+1)+' 拍</div><div class="rhythmslots" style="grid-template-columns:repeat('+p.sub+',minmax(0,1fr))">'+Array.from({length:p.sub},(_,i)=>{const j=b*p.sub+i,n=p.notes[j];return '<div class="rhythmslot'+(p.accent.includes(j)?' accent':'')+(n==='—'?' rest':'')+'" data-slot="'+j+'"><span class="rhythmcount">'+(i?c[i]:b+1)+'</span><span class="rhythmstroke">'+n+'</span></div>'}).join('')+'</div></div>').join('');
  lastSlot=-1;saveRhythm();
 }
-function setRhythmView(open){rhythmOpen=open;$('rhythmView').hidden=!open;$('theoryWorkspace').hidden=open;$('mode').hidden=open;$('showTheory').classList.toggle('active',!open);$('showRhythm').classList.toggle('active',open);$('showTheory').setAttribute('aria-pressed',String(!open));$('showRhythm').setAttribute('aria-pressed',String(open));if(open)drawRhythm();else{render();requestAnimationFrame(applyZoom)}}
+function setRhythmView(open){rhythmOpen=open;$('rhythmView').hidden=!open;$('theoryWorkspace').hidden=open;$('mode').hidden=open;$('showTheory').classList.toggle('active',!open);$('showRhythm').classList.toggle('active',open);$('showTheory').setAttribute('aria-pressed',String(!open));$('showRhythm').setAttribute('aria-pressed',String(open));if(open){const pr=currentPreset(),id=pr&&rhythmSuggestions[pr[0]];if(id&&pr[0]!==lastSuggestedPreset){lastSuggestedPreset=pr[0];changeRhythm({pattern:id,bpm:rhythmPatterns.find(p=>p.id===id).bpm,click:'guide'})}else drawRhythm()}else{render();requestAnimationFrame(applyZoom)}}
 function setTransport(){ $('metroToggle').textContent=metroRunning?'■ 停止':metroPending?'準備中':'▶ 再生';$('metroToggle').classList.toggle('playing',metroRunning);$('metroToggle').setAttribute('aria-pressed',String(metroRunning));}
 function markSlot(slot){if(slot===lastSlot)return;lastSlot=slot;const sub=playingSub||pattern().sub,beat=slot<0?-1:Math.floor(slot/sub);
  $('metroDots').querySelectorAll('[data-dot]').forEach(e=>e.classList.toggle('now',Number(e.dataset.dot)===beat));
@@ -180,17 +209,17 @@ function tickAt(when,kind){const osc=audioCtx.createOscillator(),gain=audioCtx.c
 function schedule(){if(!metroRunning||!audioCtx||audioCtx.state!=='running')return;const now=audioCtx.currentTime;
  // Never play a catch-up burst when the browser has been throttled.
  if(nextAt<now-.05){const skipped=Math.ceil((now-nextAt)/playingUnit);nextAt+=skipped*playingUnit;nextSlot=(nextSlot+skipped)%(4*playingSub)}
- while(nextAt<now+.13){const i=nextSlot;if(i%playingSub===0||rhythmPrefs.click==='sub')tickAt(Math.max(now+.002,nextAt),i===0?0:i%playingSub===0?1:2);nextAt+=playingUnit;nextSlot=(nextSlot+1)%(4*playingSub)}
+ while(nextAt<now+.13){const i=nextSlot;if(rhythmPrefs.click==='guide'){const p=pattern(),n=p.notes[i];if(n!=='—')tickAt(Math.max(now+.002,nextAt),p.accent.includes(i)?0:n==='↑'||n==='高'?2:n==='×'?2:1)}else if(i%playingSub===0||rhythmPrefs.click==='sub')tickAt(Math.max(now+.002,nextAt),i===0?0:i%playingSub===0?1:2);nextAt+=playingUnit;nextSlot=(nextSlot+1)%(4*playingSub)}
 }
 function paintMetro(){if(!metroRunning)return;const elapsed=audioCtx.currentTime-startAt;if(elapsed>=0)markSlot(Math.floor(elapsed/playingUnit)%(4*playingSub));paintId=requestAnimationFrame(paintMetro)}
 function stopMetro(clearMessage=true){generation++;metroRunning=false;metroPending=false;clearInterval(schedulerId);cancelAnimationFrame(paintId);schedulerId=null;paintId=null;for(const o of activeClickSources){try{o.stop()}catch(e){}}activeClickSources.clear();lastSlot=-2;markSlot(-1);setTransport();if(clearMessage)metroMessage('')}
 async function startMetro(){if(metroRunning||metroPending)return;const token=++generation;metroPending=true;setTransport();try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw Error('Web Audio 非対応');if(!audioCtx||audioCtx.state==='closed'){audioCtx=new Audio();metroMaster=audioCtx.createGain();metroMaster.connect(audioCtx.destination)}await audioCtx.resume();if(token!==generation)return;if(audioCtx.state!=='running')throw Error('音声を開始できません');metroMaster.gain.value=rhythmPrefs.volume/100;playingSub=pattern().sub;playingUnit=60/rhythmPrefs.bpm/playingSub;startAt=audioCtx.currentTime+.06;nextAt=startAt;nextSlot=0;metroPending=false;metroRunning=true;setTransport();metroMessage('');schedule();schedulerId=setInterval(schedule,25);paintMetro()}catch(e){if(token===generation){stopMetro(false);metroMessage('音声を開始できません。音量を確認して再生を押してください。');$('metroToggle').textContent='▶ 再試行'}}}
 function changeRhythm(patch){const restart=metroRunning||metroPending;if(restart)stopMetro();Object.assign(rhythmPrefs,patch);drawRhythm();if(restart)startMetro()}
-$('rhythmPattern').innerHTML=rhythmPatterns.map(p=>'<option value="'+p.id+'">'+p.name+'</option>').join('');
+$('rhythmPattern').innerHTML='<optgroup label="参考曲から選ぶ">'+rhythmPatterns.filter(p=>p.song).map(p=>'<option value="'+p.id+'">'+p.name+'</option>').join('')+'</optgroup><optgroup label="基本パターン">'+rhythmPatterns.filter(p=>!p.song).map(p=>'<option value="'+p.id+'">'+p.name+'</option>').join('')+'</optgroup>';
 $('showTheory').onclick=()=>setRhythmView(false);$('showRhythm').onclick=()=>setRhythmView(true);$('metroToggle').onclick=()=>metroRunning||metroPending?stopMetro():startMetro();
 $('metroBpm').onchange=()=>changeRhythm({bpm:clampBpm($('metroBpm').value)});$('tempoSlider').oninput=()=>{$('metroBpm').value=$('tempoSlider').value;$('tempoLarge').textContent=$('tempoSlider').value+' BPM'};$('tempoSlider').onchange=()=>changeRhythm({bpm:clampBpm($('tempoSlider').value)});
 $('metroMinus').onclick=()=>changeRhythm({bpm:clampBpm(rhythmPrefs.bpm-5)});$('metroPlus').onclick=()=>changeRhythm({bpm:clampBpm(rhythmPrefs.bpm+5)});
-$('rhythmPattern').onchange=()=>changeRhythm({pattern:$('rhythmPattern').value});$('metroSub').onchange=()=>changeRhythm({click:$('metroSub').value});$('metroVolume').oninput=()=>{rhythmPrefs.volume=Number($('metroVolume').value);if(metroMaster)metroMaster.gain.value=rhythmPrefs.volume/100;saveRhythm()};
-$('rhythmRecommended').onclick=()=>{const pr=currentPreset(),id=pr&&rhythmSuggestions[pr[0]];if(id)changeRhythm({pattern:id,bpm:rhythmPatterns.find(p=>p.id===id).bpm})};
+$('rhythmPattern').onchange=()=>{const p=rhythmPatterns.find(p=>p.id===$('rhythmPattern').value);if(p)changeRhythm({pattern:p.id,...(p.song?{bpm:p.bpm,click:'guide'}:{})})};$('metroSub').onchange=()=>changeRhythm({click:$('metroSub').value});$('metroVolume').oninput=()=>{rhythmPrefs.volume=Number($('metroVolume').value);if(metroMaster)metroMaster.gain.value=rhythmPrefs.volume/100;saveRhythm()};
+$('rhythmRecommended').onclick=()=>{const pr=currentPreset(),id=pr&&rhythmSuggestions[pr[0]];if(id){lastSuggestedPreset=pr[0];changeRhythm({pattern:id,bpm:rhythmPatterns.find(p=>p.id===id).bpm,click:'guide'})}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&(metroRunning||metroPending))stopMetro()});window.addEventListener('pagehide',()=>stopMetro());drawRhythm();setTransport();
 </script></body></html>
