@@ -1,163 +1,81 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Guitar Theory Map V1.11</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Guitar Theory Map V2.0</title>
 <style>
-:root{color-scheme:dark;--bg:#111820;--panel:#1b2530;--control:#263441;--line:#465565;--text:#e9eff5;--muted:#afbfce;--active:#245f9b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:8px max(8px,env(safe-area-inset-right)) 12px max(8px,env(safe-area-inset-left))}
-h1{font-size:18px;margin:0;white-space:nowrap}small,.muted{color:var(--muted)}button,select{font:inherit;color:inherit;background:var(--control);border:1px solid var(--line);border-radius:7px;padding:7px 9px;touch-action:manipulation;min-height:32px}button.active{background:var(--active);border-color:#78baff}button:focus-visible,select:focus-visible{outline:2px solid #a2d5ff}button:disabled{opacity:.4}button.arrow{font-size:18px;font-weight:700;min-width:38px;padding:3px 9px}.row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.header{justify-content:space-between;margin-bottom:6px}.control{display:flex;align-items:center;gap:3px;white-space:nowrap}.keyname{font-size:16px;min-width:73px;text-align:center;line-height:1.05}.keyname small{display:block;font-size:10px;font-weight:normal}.control label{color:var(--muted);font-size:11px}.chords{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:5px 0}.chords button{font-weight:bold;padding:4px 1px;min-width:0;line-height:1.15}.chords small{display:block;font-size:10px;font-weight:normal}.panel{background:var(--panel);border-radius:10px;padding:7px;margin-top:5px;min-width:0}.workspace{display:grid;gap:5px}.legend{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.chip{padding:4px 6px;border-radius:5px;color:white;font-weight:bold}.tools{margin:5px 0;gap:4px}.tools button{font-size:12px;padding:5px 6px;min-height:29px}.tools .zoomlab{min-width:33px;text-align:center;font-size:11px;color:var(--muted)}#board{overflow:auto;max-width:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;max-height:min(65vh,560px)}#board svg{display:block;max-width:none;height:auto;margin:0;flex-shrink:0}table{width:100%;border-collapse:collapse;text-align:center;font-size:13px}td,th{padding:5px 2px;border-bottom:1px solid #354351;white-space:nowrap}tr[data-i]{cursor:pointer}tr.sel{background:var(--active)}.tablepanel{overflow:auto}.progress{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:5px 0}.progress select{max-width:100%;flex:0 1 auto;min-width:120px}.sequence{display:flex;align-items:center;gap:3px;flex:1 1 200px;min-width:0;overflow-x:auto}.sequence button{padding:3px 8px;line-height:1.1;min-width:42px;white-space:nowrap}.sequence small{display:block;font-size:10px}.sequence .sep{color:#718296;font-size:11px}.freebar{margin:5px 0}.hidden,[hidden]{display:none!important}.hint{font-size:10px;display:block;margin-top:4px}.mode{font-size:12px}.mode.active{border-color:#78baff}.progress .arrow{min-width:32px;font-size:16px}
-@media(orientation:landscape){main{max-width:none;padding-top:3px}h1{font-size:14px}.header{gap:5px;margin-bottom:2px}.header button,.header select{min-height:30px;padding:3px 6px}.chords{margin:3px 0}.chords button{min-height:32px;padding:3px 1px;font-size:13px}.progress{margin:3px 0;flex-wrap:nowrap;font-size:12px}.progress select{min-height:30px;max-width:38%;padding:3px 5px}.sequence button{min-height:30px}.workspace{grid-template-columns:minmax(0,1fr) minmax(145px,24%);align-items:start}.panel{margin-top:2px;padding:5px}.tools{margin:3px 0}.legend{font-size:12px}.chip{padding:3px 5px}.tablepanel table{font-size:11px}.tablepanel td,.tablepanel th{padding:4px 1px}#board{max-height:var(--board-limit,45vh)}.freebar{margin:3px 0}.hint{font-size:10px}} 
-
-/* V1.9: Keep key changes away from chord and progression navigation. */
-.workspace{grid-template-columns:minmax(0,1fr);grid-template-areas:"key" "practice" "table";align-items:start;gap:7px}
-.practice{grid-area:practice;min-width:0}
-.keypanel{grid-area:key;border:1px solid #445b6e;background:#20303e;min-width:0}
-.tablepanel{grid-area:table}
-.keytop{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;color:#c8d8e5;font-size:12px;font-weight:600}
-.keytop #quality{font-size:12px;min-height:32px;padding:4px 9px}
-.keycontrol{display:grid;grid-template-columns:minmax(42px,1fr) minmax(58px,1.5fr) minmax(42px,1fr);gap:6px}
-.keycontrol .arrow{min-width:42px;min-height:44px;background:#344e62;border-color:#59758b;font-size:24px;line-height:1}
-.keycontrol .keyname{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;font-size:21px}
-.keycontrol .keyname small{font-size:11px;margin-top:3px}
-.progress .arrow,.freebar .arrow{min-width:38px;min-height:38px}
+:root{color-scheme:dark;--bg:#111820;--panel:#1b2530;--control:#263441;--line:#425361;--text:#edf3f7;--muted:#a9bbc9;--active:#245f9b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui,-apple-system,sans-serif}
+main{max-width:1500px;margin:auto;padding:6px max(8px,env(safe-area-inset-right)) 12px max(8px,env(safe-area-inset-left))}
+[hidden]{display:none!important}button,select{font:inherit;color:inherit;background:var(--control);border:1px solid var(--line);border-radius:7px;padding:6px 8px;min-height:36px;touch-action:manipulation}
+button.active{background:var(--active);border-color:#85bfff}button:disabled{opacity:.4}button:focus-visible,select:focus-visible{outline:2px solid #9bd3ff;outline-offset:1px}button.arrow{font-size:21px;font-weight:700;line-height:1;padding:3px 7px;min-width:36px}
+.header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}h1{font-size:16px;font-weight:650;margin:0;letter-spacing:.1px}h1 small{color:var(--muted);font-size:11px;font-weight:400}.mode{font-size:12px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"key" "practice" "table";gap:7px;align-items:start}
+.practice{grid-area:practice;min-width:0}.keypanel{grid-area:key}.tablepanel{grid-area:table}
+.panel{background:var(--panel);border:1px solid #2d3c49;border-radius:9px;padding:6px;min-width:0;max-width:100%}
+.chords{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0 0 5px}
+.chords button{padding:4px 1px;font-size:13px;font-weight:700;line-height:1.1;overflow-wrap:anywhere;min-width:0;min-height:38px}
+.chords small{display:block;font-size:10px;font-weight:400;color:var(--muted);margin-bottom:2px}.chords .active small{color:#d9eaff}
+.freebar{display:flex;align-items:center;gap:4px;margin:0 0 5px;flex-wrap:wrap}.freebar select{font-size:13px;min-width:0;max-width:100%}#freeRoot{width:70px;text-align:center}#freeQuality{flex:1;min-width:125px;max-width:240px}
+.legend{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:4px}.legend strong{font-size:16px;font-weight:750;margin:0 3px 0 0;overflow-wrap:anywhere}
+.tonechip{background:var(--tone);border:1px solid transparent;color:#fff;font-weight:700;font-size:12px;white-space:nowrap;min-height:34px;padding:4px 7px}
+.tonechip[aria-pressed="false"]{background:#202a34;color:#b2c0cb;border-color:#465565;box-shadow:inset 0 -2px 0 var(--tone)}
+.tonechip.outnote[aria-pressed="true"]{outline:2px solid #ffcf70;outline-offset:-2px}
+.quicktone{min-height:32px;font-size:11px;padding:4px 6px}
+#chordContext{font-size:11px;color:#c9d5df;margin:0 0 3px;line-height:1.3}#chordContext .outnote{font-weight:700;color:#ffcf70}
+#board{overflow:auto;max-width:100%;max-height:min(65vh,560px);overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;border-radius:6px;background:#151f29}
+#board svg{display:block;max-width:none;height:auto;margin:0;flex-shrink:0}
+.boardcontrols{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-top:5px}
+.stringbar,.tools{display:flex;align-items:center;gap:3px;flex-wrap:wrap;min-width:0}
+.stringbar{flex:0 0 auto}.tools{flex:1 1 auto}
+.stringfilters{display:flex;gap:3px}.stringfilters button{min-width:30px;padding:3px 5px;font-weight:650}
+.stringfilters button[aria-pressed="true"]{background:#34536a;border-color:#7192aa}
+.stringfilters button[aria-pressed="false"]{color:#a2acb5;background:#202a33;border-color:#414e58}
+.filterlabel{font-size:11px;color:var(--muted);font-weight:650;margin-right:1px}
+.boardcontrols button{min-height:32px;padding:4px 6px;font-size:12px;white-space:nowrap}
+#minus,#plus{font-size:17px;font-weight:700;width:30px}#fit{font-size:11px;min-width:43px;font-variant-numeric:tabular-nums}
+.keypanel{background:#20303e;border-color:#43596b}
+.keytop{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:4px;font-size:12px;color:#c9d8e5;font-weight:650}
+#quality{min-height:30px;padding:4px 8px;font-size:12px}
+.keycontrol{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:4px;align-items:center}
+.keycontrol .arrow{min-height:39px;background:#344e62;border-color:#58758d}
+.keyname{min-width:0;text-align:center;font-size:20px;line-height:1.05}
+.keyname small{display:block;font-size:10px;color:var(--muted);font-weight:400;margin-top:2px}
+.sideprogress{display:grid;gap:4px;min-width:0;margin-top:6px;padding-top:5px;border-top:1px solid #405466}
+#preset{width:100%;max-width:100%;min-width:0;min-height:32px;font-size:12px;padding:4px}
+#sequence{display:grid;gap:3px;min-width:0}
+#sequence.has-sequence{grid-template-columns:repeat(4,minmax(0,1fr))}
+#sequence button{width:100%;min-width:0;padding:3px 1px;min-height:33px;font-size:12px;line-height:1.1;white-space:normal;overflow-wrap:anywhere}
+#sequence small{display:block;font-size:9px;color:var(--muted)}.stepnav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;align-items:center;text-align:center}.stepnav button{min-height:32px;min-width:0}#stepCount{font-size:11px;color:#c8d8e5;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tablepanel{overflow-x:auto;padding:3px}table{width:100%;border-collapse:collapse;text-align:center;font-size:12px}
+td,th{padding:5px 2px;border-bottom:1px solid #364653;white-space:nowrap}th{font-size:10px;color:#aebfce;font-weight:600}td:nth-child(2){white-space:normal;overflow-wrap:anywhere;font-weight:650}
+tr[data-i]{cursor:pointer}tr.sel{background:var(--active)}tr:last-child td{border-bottom:0}
 @media(orientation:landscape){
-  .header{justify-content:flex-start;gap:12px}
-  .workspace{grid-template-columns:minmax(0,1fr) minmax(176px,25%);grid-template-areas:"practice key" "practice table";grid-template-rows:auto 1fr;column-gap:10px;row-gap:4px}
-  .practice{padding-right:2px}
-  .keypanel,.tablepanel{margin-top:0}
-  .keypanel{padding:5px 7px}
-  .keytop{margin-bottom:3px}
-  .keytop #quality{min-height:28px}
-  .keycontrol{gap:5px}
-  .keycontrol .arrow,.keycontrol .keyname{min-height:42px}
-  .progress .arrow,.freebar .arrow{min-height:36px}
-  .chords button{min-height:36px}
+ main{padding-top:3px;padding-bottom:3px}
+ .header{margin-bottom:4px}.header h1{font-size:14px}.header button{min-height:30px;padding:3px 8px}
+ .workspace{grid-template-columns:minmax(0,1fr) minmax(0,clamp(170px,23vw,230px));grid-template-areas:"practice key" "practice table";grid-template-rows:auto 1fr;gap:4px 7px}
+ .panel{padding:5px}.chords{margin-bottom:4px}.chords button{min-height:32px;font-size:12px}.chords small{font-size:9px;margin-bottom:1px}
+ .legend{margin-bottom:3px;gap:3px}.legend strong{font-size:14px}.tonechip,.quicktone{min-height:30px;padding:3px 6px}
+ .keytop{margin-bottom:3px}#quality{min-height:26px;padding:3px 6px}.keycontrol .arrow{min-height:34px}.keyname{font-size:18px}
+ #preset{min-height:28px;font-size:11px}.sideprogress{margin-top:4px;gap:3px;padding-top:4px}#sequence button{min-height:29px;font-size:11px;padding:2px 0}.stepnav button{min-height:28px}
+ .tablepanel{padding:2px}table{font-size:11px}td,th{padding:3px 1px}
+ .freebar{margin-bottom:4px}.freebar button,.freebar select{min-height:31px;padding:3px 5px}
+ #board{max-height:var(--board-limit,45vh)}
+ .boardcontrols{gap:4px 6px;margin-top:4px}.boardcontrols button{min-height:29px;padding:3px 5px;font-size:11px}.stringfilters button{min-width:27px}.stringfilters{gap:2px}
 }
-/* V1.9: independent rhythm view; global transport works in theory view too. */
-.header{align-items:center;gap:6px}
-.header .viewtabs{display:flex;gap:3px}
-.header .viewtabs button{min-height:36px;font-size:12px;padding:5px 8px}
-.metromini{display:flex;align-items:center;gap:4px;margin-left:auto;flex-wrap:nowrap}
-.metromini button{padding:4px 8px;min-height:36px}
-#metroToggle{background:#246a53;border-color:#56a789;font-weight:700;min-width:66px}
-#metroToggle.playing{background:#784943;border-color:#c3877e}
-#metroBpm{width:53px;min-width:0;color:inherit;background:#111820;border:1px solid #465565;border-radius:6px;font:600 15px system-ui;text-align:center;padding:5px 2px;min-height:36px;appearance:textfield}
-#metroBpm::-webkit-inner-spin-button{appearance:none}
-.metro-unit{font-size:10px;color:var(--muted)}
-.metrodots{display:flex;gap:4px;align-items:center;padding:0 3px}
-.metrodot{width:8px;height:8px;border-radius:50%;background:#52606d}
-.metrodot:first-child{border:1px solid #a5b9cd}
-.metrodot.now{background:#80d4ae;box-shadow:0 0 0 2px #356750}
-.rhythmview{padding:12px;display:grid;gap:12px}
-.rhythmtop{display:flex;gap:12px;align-items:end;flex-wrap:wrap}
-.rhythmtop label,.rhythmtempo label{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
-.rhythmtop select{max-width:100%;min-height:40px}
-.rhythmvolume{flex:1;min-width:95px;max-width:240px}
-.rhythmvolume input,.rhythmtempo input{width:100%;accent-color:#7fcbaa}
-.rhythmcontext{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.rhythmcontext button{min-height:34px;font-size:12px}
-.rhythmgrid{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}
-.rhythmbeat{min-width:0;border:1px solid #455666;border-radius:9px;padding:6px;background:#18222d}
-.rhythmbeat.beat-now{border-color:#7bcba9}
-.rhythmbeathead{text-align:center;font-size:13px;color:#c9d8e3;font-weight:600;margin-bottom:5px}
-.rhythmslots{display:grid;gap:3px}
-.rhythmslot{text-align:center;min-width:0}
-.rhythmcount{display:block;color:#b9c7d3;font-size:11px;margin-bottom:4px}
-.rhythmstroke{height:52px;border-radius:5px;background:#2d3a48;display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:bold;color:#eaf0f5;border-bottom:3px solid transparent}
-.rhythmslot.accent .rhythmstroke{border-bottom-color:#73b6ef}
-.rhythmslot.rest .rhythmstroke{color:#9dabb9}
-.rhythmslot.now .rhythmstroke{background:#267553;color:#fff;box-shadow:inset 0 0 0 2px #9ce3ba}
-.rhythmfoot{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:11px;color:var(--muted)}
-.rhythmnote{margin:0;color:#dce6ef;font-size:13px}
-.rhythmtempo{display:flex;gap:10px;align-items:center}
-.rhythmtempo label{margin:0;white-space:nowrap}.rhythmtempo input{flex:1;min-width:0}.rhythmtempo strong{min-width:80px;text-align:right;font-variant-numeric:tabular-nums}
-.rhythmstatus{font-size:12px;min-height:16px}
-@media(orientation:portrait){.header{justify-content:flex-start}.metromini{margin-left:0;width:100%}.rhythmgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.rhythmview{padding:10px}.rhythmstroke{height:58px}.rhythmtop{gap:8px}}
-@media(orientation:landscape){.header .viewtabs button,.metromini button,#metroBpm{min-height:32px}.rhythmview{padding:8px;gap:7px}.rhythmtop{gap:9px}.rhythmtop select{min-height:32px;padding:4px 8px;font-size:13px}.rhythmstroke{height:48px;font-size:25px}.rhythmbeat{padding:4px}.rhythmnote{font-size:12px}.rhythmtempo{max-width:590px}.rhythmgrid{gap:5px}}
-@media(max-width:370px){.rhythmgrid{gap:4px}.rhythmbeat{padding:4px}.rhythmstroke{font-size:22px}.metrodots{gap:3px}}
-
-/* Keep full progression visible beneath the key, including all eight Canon steps. */
-#progress.sideprogress{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;margin:8px 0 0;padding-top:7px;border-top:1px solid #4a6072;min-width:0}
-.sideprogress label{font-size:11px;color:#c8d8e5;font-weight:600}
-.sideprogress #preset{width:100%;max-width:none;min-width:0;min-height:34px;font-size:12px;padding:5px}
-.sideprogress #sequence{display:block;overflow:visible;min-width:0}
-.sideprogress #sequence.has-sequence{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
-.sideprogress #sequence button{min-width:0;min-height:38px;padding:4px 1px;font-size:clamp(10px,1.65vw,13px);white-space:normal;overflow-wrap:anywhere;line-height:1.15}
-.sideprogress #sequence small{font-size:10px}
-.sideprogress .stepnav{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:5px;text-align:center}
-.sideprogress .stepnav button{min-width:0;min-height:35px;font-size:20px;padding:2px 6px}
-#stepCount{font-size:12px;color:#c8d8e5;font-variant-numeric:tabular-nums}
-.rhythmreference{display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:#c7d8e4;font-size:12px}
-.rhythmreference a{color:#a8d9ff;text-underline-offset:2px}
-.rhythmtop>div:first-child{min-width:0;max-width:100%}.rhythmtop #rhythmPattern{max-width:100%;width:100%}
-@media(orientation:landscape){.workspace{grid-template-columns:minmax(0,1fr) minmax(185px,27%)}.sideprogress #sequence button{min-height:34px}.sideprogress .stepnav button{min-height:32px}.sideprogress #preset{min-height:30px}}
-
-.freebar select{min-height:36px;padding:5px 8px;max-width:100%;font-size:13px}
-#freeRoot{flex:0 0 auto;min-width:64px;text-align:center}
-#freeQuality{flex:0 1 148px;min-width:100px}
-#returnDia{font-size:12px;padding:5px 7px}
-#chordContext{color:#d3dfeb;font-size:12px;margin-top:5px;line-height:1.45}
-#chordContext .outnote{font-weight:700;color:#ffcf70}
-.chip.outnote{outline:2px solid #ffcf70;outline-offset:-1px}
-#chords .active{outline:none}
-@media(orientation:landscape){.freebar{gap:4px}.freebar select{min-height:34px}.freebar .arrow{min-height:34px;min-width:34px}.freebar #returnDia{min-height:34px}.chordcontext{font-size:11px}}
-
-/* V1.9 – compact progression controls for narrow landscape phones. */
-.keypanel,.tablepanel{min-width:0;max-width:100%;width:100%}
-#progress.sideprogress{min-width:0;width:100%;max-width:100%;gap:3px;margin-top:5px;padding-top:5px}
-.sideprogress #preset{min-width:0;width:100%;max-width:100%;font-size:11px;padding:3px 4px;min-height:30px;box-sizing:border-box;text-overflow:ellipsis}
-.sideprogress #sequence{min-width:0;max-width:100%;overflow:visible}
-.sideprogress #sequence.has-sequence{width:min(100%,176px);justify-self:center;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
-.sideprogress #sequence button{width:100%;max-width:100%;min-width:0;min-height:30px;padding:2px 0;line-height:1.05;font-size:clamp(10px,1.4vw,12px);white-space:normal;overflow-wrap:anywhere}
-.sideprogress #sequence button small{font-size:9px;line-height:1.05;margin-bottom:1px}
-.sideprogress .stepnav{width:min(100%,176px);justify-self:center;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:3px}
-.sideprogress .stepnav button{min-height:30px;padding:1px 3px;font-size:19px;min-width:0}
-#stepCount{min-width:0;font-size:11px;overflow-wrap:anywhere}
-@media(orientation:landscape){
- .workspace{grid-template-columns:minmax(0,1fr) minmax(0,clamp(164px,23vw,194px));column-gap:7px}
- .keypanel{padding:4px 5px}
- .keycontrol{grid-template-columns:minmax(32px,1fr) minmax(38px,1.5fr) minmax(32px,1fr);gap:4px}
- .keycontrol .arrow{min-width:32px;min-height:36px;padding:2px 5px}
- .keycontrol .keyname{min-height:36px;font-size:19px}
- .tablepanel{overflow-x:auto}
-}
-.chords button{overflow-wrap:anywhere}
-/* V1.11: independent chord tones and string focus. */
-.legend{gap:4px;align-items:center}.legend strong{font-size:15px;min-width:35px;margin-right:3px}
-.legend .tonechip{background:var(--tone);border:1px solid transparent;color:white;font-weight:700;min-height:34px;padding:4px 7px;font-size:12px;white-space:nowrap}
-.legend .tonechip[aria-pressed="false"]{background:#202a34;color:#a6b3bf;border:1px solid #465565;box-shadow:inset 0 -2px 0 var(--tone)}
-.legend .tonechip.outnote[aria-pressed="true"]{outline:2px solid #ffcf70;outline-offset:-2px}
-.legend .quicktone,.stringbar button{padding:4px 7px;min-height:32px;font-size:12px}
-.stringbar{gap:4px;margin:3px 0 4px;flex-wrap:wrap}
-.stringfilters{display:flex;gap:3px}.stringfilters button{min-width:31px;font-weight:700;padding:3px 5px}
-.stringfilters button[aria-pressed="true"]{background:#34536a;border-color:#7e9ab0}
-.stringfilters button[aria-pressed="false"]{color:#a0aab4;background:#202a33;border-color:#49525a}
-.filterlabel{font-size:11px;color:var(--muted);font-weight:600}
-.stringbar small{font-size:10px}
-@media(orientation:landscape){.legend .tonechip,.legend .quicktone,.stringbar button{min-height:30px;padding:3px 6px}.legend strong{font-size:13px}.stringbar{margin:2px 0;gap:3px}.stringfilters button{min-width:29px}.stringbar small{font-size:10px}.tools{margin:3px 0}}
-@media(max-width:380px){.legend .tonechip{padding:3px 5px;font-size:11px}.stringbar small{display:none}}
+@media(max-width:380px){.tonechip{padding:3px 5px;font-size:11px}.legend strong{font-size:14px}.chords button{font-size:12px}.boardcontrols{gap:4px}}
 </style></head><body><main>
-<header class="row header"><h1>Guitar Theory Map <small>V1.11</small></h1><div class="viewtabs"><button id="showTheory" class="active" aria-pressed="true">指板</button><button id="showRhythm" aria-pressed="false">リズム</button></div><button id="mode" class="mode">ダイアトニック</button><div class="metromini" aria-label="メトロノーム"><button id="metroMinus" aria-label="BPMを5下げる">−</button><input id="metroBpm" type="number" min="40" max="200" inputmode="numeric" aria-label="BPM" value="90"><button id="metroPlus" aria-label="BPMを5上げる">＋</button><span class="metro-unit">BPM</span><div id="metroDots" class="metrodots" aria-hidden="true"><span class="metrodot" data-dot="0"></span><span class="metrodot" data-dot="1"></span><span class="metrodot" data-dot="2"></span><span class="metrodot" data-dot="3"></span></div><button id="metroToggle" aria-label="メトロノーム再生・停止" aria-pressed="false">▶ 再生</button></div></header>
+<header class="header"><h1>Guitar Theory Map <small>V2.0</small></h1><button id="mode" class="mode">＋任意コード</button></header>
 <div id="theoryWorkspace" class="workspace"><div class="practice">
 <div id="chords" class="chords" aria-label="ダイアトニックコード"></div>
 
-<div id="freebar" class="row freebar" hidden><label>コード</label><button id="rootPrev" class="arrow" aria-label="コードのルートを半音下げる">‹</button><select id="freeRoot" aria-label="任意コードのルート音"></select><button id="rootNext" class="arrow" aria-label="コードのルートを半音上げる">›</button><select id="freeQuality" aria-label="コードの種類"></select><button id="returnDia">元の進行に戻る</button></div>
+<div id="freebar" class="row freebar" hidden><button id="rootPrev" class="arrow" aria-label="コードのルートを半音下げる">‹</button><select id="freeRoot" aria-label="任意コードのルート音"></select><button id="rootNext" class="arrow" aria-label="コードのルートを半音上げる">›</button><select id="freeQuality" aria-label="コードの種類"></select></div>
 <section class="panel boardpanel"><div id="legend" class="legend" aria-label="表示するコード構成音"></div><div id="chordContext" class="chordcontext" hidden></div>
-<div class="row tools"><button id="scale">スケール重ね表示</button><button id="degree">音名</button><button id="jump0">0F</button><button id="jump12">12F</button><button id="minus" aria-label="縮小">−</button><button id="fit">画面に合わせる</button><button id="plus" aria-label="拡大">＋</button><span id="zoomLabel" class="zoomlab"></span></div>
-<div class="row stringbar" aria-label="弦ごとの強調表示"><span class="filterlabel">弦</span><div id="stringFilters" class="stringfilters"></div><button id="allStrings" aria-label="全弦の強調表示を戻す">全弦</button><small>オフの弦は薄く表示</small></div><div id="board"></div><small class="hint">0–22F スライド · 構成音をタップして表示切替 · 灰 キースケール</small></section></div>
-<section class="panel keypanel" aria-label="キー設定"><div class="keytop"><span>キー設定</span><button id="quality">Major</button></div><div class="control keycontrol"><button class="arrow" id="keyPrev" aria-label="キーを半音下げる">‹</button><strong class="keyname" id="keyName"></strong><button class="arrow" id="keyNext" aria-label="キーを半音上げる">›</button></div><div id="progress" class="progress sideprogress"><label for="preset">コード進行</label><select id="preset" aria-label="定番コード進行"></select><div id="sequence" class="sequence"></div><div class="stepnav"><button id="prevStep" class="arrow" aria-label="前のコード">‹</button><span id="stepCount" aria-live="polite">—</span><button id="nextStep" class="arrow" aria-label="次のコード">›</button></div></div></section>
+<div id="board"></div>
+<div id="boardControls" class="boardcontrols">
+<div class="stringbar" aria-label="弦ごとの強調表示"><span class="filterlabel">弦</span><div id="stringFilters" class="stringfilters"></div><button id="allStrings" aria-label="全弦の強調表示を戻す">全弦</button></div>
+<div class="tools" aria-label="指板表示"><button id="scale" aria-label="キースケール重ね表示">スケール</button><button id="degree">音名</button><button id="jump0">0F</button><button id="jump12">12F</button><button id="minus" aria-label="縮小">−</button><button id="fit" aria-label="画面に合わせる">100%</button><button id="plus" aria-label="拡大">＋</button></div>
+</div></section></div>
+<section class="panel keypanel" aria-label="キー設定"><div class="keytop"><span>キー設定</span><button id="quality">Major</button></div><div class="control keycontrol"><button class="arrow" id="keyPrev" aria-label="キーを半音下げる">‹</button><strong class="keyname" id="keyName"></strong><button class="arrow" id="keyNext" aria-label="キーを半音上げる">›</button></div><div id="progress" class="progress sideprogress"><select id="preset" aria-label="定番コード進行"></select><div id="sequence" class="sequence"></div><div class="stepnav"><button id="prevStep" class="arrow" aria-label="前のコード">‹</button><span id="stepCount" aria-live="polite">—</span><button id="nextStep" class="arrow" aria-label="次のコード">›</button></div></div></section>
 <section class="panel tablepanel"><table><thead><tr><th>度数</th><th>コード</th><th>R</th><th>3rd</th><th>5th</th><th id="seventhHead" hidden>7th</th><th id="ninthHead" hidden>9th</th></tr></thead><tbody id="table"></tbody></table></section></div>
-<section id="rhythmView" class="panel rhythmview" hidden aria-label="リズム練習">
-  <div class="rhythmtop">
-    <div><label for="rhythmPattern">参考曲・ストローク練習（4/4）</label><select id="rhythmPattern"></select></div>
-    <div><label for="metroSub">再生音</label><select id="metroSub"><option value="beat">4分音符</option><option value="sub">細分音符</option><option value="guide">ストロークガイド</option></select></div>
-    <div class="rhythmvolume"><label for="metroVolume">音量</label><input id="metroVolume" type="range" min="0" max="100" value="65"></div>
-  </div>
-  <div class="rhythmcontext"><small id="rhythmContext"></small><button id="rhythmRecommended" hidden>進行に合うパターン</button></div>
-  <div id="rhythmGrid" class="rhythmgrid"></div>
-  <div class="rhythmfoot"><span>↓ ダウン　↑ アップ　× ミュート　— 空振り・休符</span><span>下線：アクセント　点灯：現在位置</span></div>
-  <p id="rhythmNote" class="rhythmnote"></p><div class="rhythmreference" id="rhythmReference" hidden></div>
-  <div class="rhythmtempo"><label for="tempoSlider">テンポ</label><input type="range" id="tempoSlider" min="40" max="200" step="1" value="90"><strong id="tempoLarge">90 BPM</strong></div>
-  <div id="metroStatus" role="status" class="muted rhythmstatus"></div>
-</section>
+
 </main><script>
 'use strict';
 const $=id=>document.getElementById(id), mod=n=>(n%12+12)%12, wrap=(n,x)=>(n%x+x)%x;
@@ -200,18 +118,18 @@ function chooseStep(n){const p=currentPreset();if(!p)return;state.step=wrap(n,p[
 function selectChord(i){state.mode='dia';state.selected=i;const p=currentPreset();if(p){const n=p[2].indexOf(i);if(n>=0){if(p[2][state.step]!==i)state.step=n}else{state.preset='';state.step=0}}render()}
 function rootLabel(p,name){return name+(chromatic[p]!==flatNames[p]?'<small>'+ (name===chromatic[p]?flatNames[p]:chromatic[p])+'</small>':'')}
 function render(){const data=info(),p=currentPreset(),free=state.mode==='free';if(p){state.step=wrap(Number(state.step)||0,p[2].length);if(!free)state.selected=p[2][state.step]}const full=chosen(data),c=displayedChord(full);
-$('keyName').innerHTML=rootLabel(state.key,data.root);$('quality').textContent=state.quality==='major'?'Major':'Minor';$('mode').textContent=free?'任意コード中':'＋任意コード';$('mode').classList.toggle('active',free);
+$('keyName').innerHTML=rootLabel(state.key,data.root);$('quality').textContent=state.quality==='major'?'Major':'Minor';$('mode').textContent=free?'← ダイアトニック':'＋任意コード';$('mode').classList.toggle('active',free);
 $('chords').innerHTML=data.chords.map((n,i)=>'<button data-i="'+i+'" class="'+(!free&&i===state.selected?'active':'')+'"><small>'+data.roman[i]+'</small>'+n+'</button>').join('');
-$('progress').hidden=false;$('freebar').hidden=!free;$('preset').innerHTML='<option value="">定番コード進行を選ぶ</option>'+presets[state.quality].map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join('');$('preset').value=p?p[0]:'';$('prevStep').disabled=$('nextStep').disabled=!p;
-$('sequence').innerHTML=p?p[2].map((i,j)=>'<button data-step="'+j+'" class="'+(!free&&j===state.step?'active':'')+'"><small>'+data.roman[i]+'</small>'+data.chords[i]+'</button>').join(''):'<small>進行を選択すると順番に切替できます</small>';
-$('stepCount').textContent=p?(free?'一時確認 · ':'')+(state.step+1)+'/'+p[2].length:'—';$('sequence').classList.toggle('has-sequence',!!p);
+$('progress').hidden=false;$('freebar').hidden=!free;$('preset').innerHTML='<option value="">定番コード進行</option>'+presets[state.quality].map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join('');$('preset').value=p?p[0]:'';$('prevStep').disabled=$('nextStep').disabled=!p;
+$('sequence').innerHTML=p?p[2].map((i,j)=>'<button data-step="'+j+'" class="'+(!free&&j===state.step?'active':'')+'"><small>'+data.roman[i]+'</small>'+data.chords[i]+'</button>').join(''):'';
+$('stepCount').textContent=p?(free?'一時確認 · ':'')+(state.step+1)+'/'+p[2].length:'—';$('sequence').classList.toggle('has-sequence',!!p);$('stepCount').parentElement.hidden=!p;
 $('freeRoot').value=state.freeSpelling;$('freeQuality').value=String(state.freeKind);
 $('seventhHead').hidden=!data.seven;$('ninthHead').hidden=!data.nine;$('table').innerHTML=data.chords.map((n,i)=>'<tr data-i="'+i+'" class="'+(!free&&i===state.selected?'sel':'')+'"><td>'+data.roman[i]+'</td><td>'+n+'</td>'+data.indices(i).map(j=>'<td>'+data.notes[j]+'</td>').join('')+'</tr>').join('');
 const pool=free?full:diaPool(data);
 $('legend').innerHTML='<strong>'+full.name+'</strong>'+pool.notes.map((n,i)=>{const d=pool.deg[i],k=toneKey(d),on=free?!state.freeOff.includes(k):state.diaTones.includes(k);return '<button type="button" class="tonechip'+(!data.pcs.includes(pool.pcs[i])?' outnote':'')+'" data-tone="'+k+'" aria-pressed="'+on+'" style="--tone:'+toneColor(d)+'">'+d+' : '+n+'</button>'}).join('')+'<button class="quicktone" data-tone-reset="all">全音</button>'+(!free?'<button class="quicktone" data-tone-reset="triad">3和音</button>':'');
-const outside=full.notes.filter((_,i)=>!data.pcs.includes(full.pcs[i])),omitted=full.deg.filter(d=>!c.deg.includes(d)),ctx=$('chordContext');ctx.hidden=!free&&!omitted.length;ctx.innerHTML=(free?'キー：'+data.root+(state.quality==='major'?' Major':' Minor')+' ｜ '+(outside.length?'<span class="outnote">キー外音：'+outside.join('・')+'</span>':'キー外音なし'):'')+(omitted.length?(free?' ｜ ':'')+'非表示：'+omitted.join('・'):'');
+const outside=full.notes.filter((_,i)=>!data.pcs.includes(full.pcs[i])),ctx=$('chordContext');ctx.hidden=!free||!outside.length;ctx.innerHTML=outside.length?'<span class="outnote">キー外音：'+outside.join('・')+'</span>':'';
 $('stringFilters').innerHTML=[1,2,3,4,5,6].map(n=>'<button data-string="'+n+'" aria-label="'+n+'弦を強調表示" aria-pressed="'+!state.dimStrings.includes(n)+'">'+n+'</button>').join('');
-$('scale').classList.toggle('active',state.showScale);$('degree').classList.toggle('active',state.degree!==0);$('degree').textContent=['音名','度数','音名＋度数'][state.degree];
+$('scale').classList.toggle('active',state.showScale);$('scale').setAttribute('aria-pressed',String(state.showScale));$('degree').classList.toggle('active',state.degree!==0);$('degree').textContent=['音名','度数','音名＋度数'][state.degree];
 draw(data,c);try{localStorage.setItem('gtm1',JSON.stringify(state))}catch(e){}
 }
 function horizontal(){return matchMedia('(orientation: landscape)').matches}
@@ -222,7 +140,7 @@ for(let f=0;f<=22;f++){const a=pos(0,f),b=pos(5,f);svg+='<line x1="'+(h?a[0]+24:
 for(let s=0;s<6;s++){const p=mod(tuning[s]+f),t=c.pcs.indexOf(p),idx=data.pcs.indexOf(p);if(t<0&&(!state.showScale||idx<0))continue;const [x,y]=pos(s,f),note=t>=0?c.notes[t]:data.notes[idx],interval=t>=0?c.deg[t]:['R','♭2','2','♭3','3','4','♭5','5','♭6','6','♭7','7'][mod(p-c.root)],label=state.degree===1?interval:note;
 svg+='<g'+(isDim(s)?' opacity=".35"':'')+'><circle cx="'+x+'" cy="'+y+'" r="13" fill="'+(isDim(s)?'#939ba3':t>=0?toneColor(c.deg[t]):'#59636e')+'"'+(t>=0&&idx<0&&!isDim(s)?' stroke="#ffcf70" stroke-width="2.5"':'')+'/><text x="'+x+'" y="'+(y+(state.degree===2?-1:4))+'" fill="white" font-size="'+(state.degree===2?9:11)+'" font-weight="bold" text-anchor="middle">'+label+'</text>'+(state.degree===2?'<text x="'+x+'" y="'+(y+9)+'" fill="white" font-size="8" text-anchor="middle">'+interval+'</text>':'')+'</g>'}}
 const board=$('board'),left=board.scrollLeft,top=board.scrollTop;board.innerHTML=svg+'</svg>';applyZoom();board.scrollLeft=left;board.scrollTop=top}
-function applyZoom(){const b=$('board'),v=b.querySelector('svg');if(!v)return;const h=horizontal(),available=Math.max(115,(window.visualViewport?.height||innerHeight)-b.getBoundingClientRect().top-18),vb=v.viewBox.baseVal;b.style.setProperty('--board-limit',available+'px');const fit=h?Math.min(b.clientWidth*vb.width/(13*48+30),available*vb.width/vb.height):b.clientWidth;v.style.width=Math.round(fit*state.zoom)+'px';$('zoomLabel').textContent=Math.round(state.zoom*100)+'%'}
+function applyZoom(){const b=$('board'),v=b.querySelector('svg');if(!v)return;const h=horizontal(),vh=window.visualViewport?.height||innerHeight,controls=$('boardControls').getBoundingClientRect().height,available=Math.max(112,vh-b.getBoundingClientRect().top-controls-14),vb=v.viewBox.baseVal;b.style.setProperty('--board-limit',available+'px');const fit=h?Math.min(b.clientWidth*vb.width/(13*48+30),available*vb.width/vb.height):b.clientWidth;v.style.width=Math.round(fit*state.zoom)+'px';$('fit').textContent=Math.round(state.zoom*100)+'%'}
 function jump(f){const b=$('board'),v=b.querySelector('svg');if(horizontal())b.scrollLeft=f*48*v.clientWidth/v.viewBox.baseVal.width;else b.scrollTop=f*29*v.clientHeight/v.viewBox.baseVal.height}
 $('keyPrev').onclick=()=>{state.key=mod(state.key-1);render()};$('keyNext').onclick=()=>{state.key=mod(state.key+1);render()};$('quality').onclick=()=>{state.quality=state.quality==='major'?'minor':'major';state.preset='';state.step=0;render()};
 function returnDia(){state.mode='dia';render()}
@@ -231,74 +149,9 @@ function shiftFree(n){state.freeRoot=mod(state.freeRoot+n);state.freeSpelling=pr
 $('rootPrev').onclick=()=>shiftFree(-1);$('rootNext').onclick=()=>shiftFree(1);
 $('freeRoot').onchange=()=>{state.freeSpelling=$('freeRoot').value;state.freeRoot=rootPC(state.freeSpelling);render()};
 $('freeQuality').onchange=()=>{state.freeKind=Number($('freeQuality').value);state.freeOff=[];render()};
-$('returnDia').onclick=returnDia;
 $('legend').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tone)toggleTone(b.dataset.tone);else if(b.dataset.toneReset){if(state.mode==='free')state.freeOff=[];else state.diaTones=b.dataset.toneReset==='triad'?['R','3','5']:[...diaKeys];render()}};
 $('stringFilters').onclick=e=>{const b=e.target.closest('[data-string]');if(!b)return;const n=Number(b.dataset.string),i=state.dimStrings.indexOf(n);if(i>=0)state.dimStrings.splice(i,1);else state.dimStrings.push(n);render()};$('allStrings').onclick=()=>{state.dimStrings=[];render()};
 $('preset').onchange=()=>{state.preset=$('preset').value;state.step=0;state.mode='dia';const p=currentPreset();if(p)state.selected=p[2][0];render()};$('prevStep').onclick=()=>chooseStep(state.step-1);$('nextStep').onclick=()=>chooseStep(state.step+1);$('sequence').onclick=e=>{const t=e.target.closest('[data-step]');if(t)chooseStep(Number(t.dataset.step))};for(const id of ['chords','table'])$(id).onclick=e=>{const t=e.target.closest('[data-i]');if(t)selectChord(Number(t.dataset.i))};
-$('scale').onclick=()=>{state.showScale=!state.showScale;render()};$('degree').onclick=()=>{state.degree=wrap(state.degree+1,3);render()};function changeZoom(n){state.zoom=Math.min(3,Math.max(.5,n));render()}$('minus').onclick=()=>changeZoom(state.zoom-.25);$('plus').onclick=()=>changeZoom(state.zoom+.25);$('fit').onclick=()=>changeZoom(1);$('jump0').onclick=()=>jump(0);$('jump12').onclick=()=>jump(12);window.addEventListener('resize',render);render();
-// Metronome: audio-clock lookahead, with beat indication derived from the same clock.
-const rhythmPatterns=[
- {id:'basic8',name:'基本8ビート',sub:2,notes:['↓','↑','↓','↑','↓','↑','↓','↑'],accent:[2,6],bpm:90,desc:'2・4拍を強調。右手を止めずに均等に刻む。'},
- {id:'pop8',name:'ポップス・8ビート',sub:2,notes:['↓','—','↓','↑','—','↑','↓','↑'],accent:[2,6],bpm:80,desc:'空振りでも右手の往復を保つ。裏拍から次の拍への流れを意識。'},
- {id:'down8',name:'ロック・ダウン8分',sub:2,notes:['↓','↓','↓','↓','↓','↓','↓','↓'],accent:[0,4],bpm:110,desc:'8分音符をダウンで刻む。アクセント以外は力を抜き、必要に応じてブリッジミュート。'},
- {id:'cut16',name:'16ビート・カッティング',sub:4,notes:['↓','×','↓','↑','×','↑','↓','×','↓','↑','×','↑','↓','×','↓','↑'],accent:[4,12],bpm:75,desc:'16分の往復を保ち、ミュートと実音の強弱を意識する練習例。'},
- {id:'arp8',name:'アルペジオ・8分',sub:2,notes:['低','中','高','中','低','中','高','中'],accent:[0,4],bpm:70,desc:'低音・中音・高音を順に選び、一音ずつ弾く例。ピッキング方向は自由。'},
- {id:'shuffle',name:'シャッフル・3連系',sub:3,notes:['↓','—','↑','↓','—','↑','↓','—','↑','↓','—','↑'],accent:[3,9],bpm:85,desc:'1拍を3分割した最初と最後を鳴らす。長短の跳ねる感覚を練習。'},
- {id:'quarter',name:'4分音符・拍の確認',sub:1,notes:['↓','↓','↓','↓'],accent:[1,3],bpm:80,desc:'各拍で1回弾く。まずは拍を安定させ、2・4拍のアクセントをつける。'}
-];
-// Song-inspired one-bar exercises, not transcriptions of the recordings.
-rhythmPatterns.push(
- {id:'song_twist',name:'Twist and Shout – ロックンロール',song:'The Beatles「Twist and Shout」',sub:2,notes:['↓','↑','↓','—','↓','↑','↓','↑'],accent:[2,6],bpm:100,desc:'明るいロックンロールの跳ねと2・4拍の強調を意識。',url:'https://goodguitarist.com/youtube-post/twist-and-shout-the-beatles-guitar-tutorial/'},
- {id:'song_let',name:'Let It Be – バラード',song:'The Beatles「Let It Be」',sub:2,notes:['↓','—','↓','—','↓','—','↓','↑'],accent:[0,4],bpm:70,desc:'4分のダウンを主体に、最後だけアップを入れる簡単なギター伴奏。原曲のピアノ伴奏をギターで練習するときの例。',url:'https://www.martyschwartzguitar.com/let-it-be-beatles-guitar-lesson/'},
- {id:'song_aimyon',name:'君はロックを聴かない – 16ビート',song:'あいみょん「君はロックを聴かない」',sub:4,notes:['↓','—','↓','↑','×','↑','↓','—','↓','↑','—','↑','↓','—','↓','↑'],accent:[4,12],bpm:85,desc:'歌ものの16ビート。空振りと軽いミュートで流れを作る初級アレンジ。',url:'https://blog.sound-time.com/2022/12/blog-post_29.html'},
- {id:'song_wild',name:'Get Wild – 疾走感のある8分',song:'TM NETWORK「Get Wild」',sub:2,notes:['↓','↓','↓','↓','↓','↓','↓','↓'],accent:[0,4],bpm:110,desc:'シンセ系のビートをギターで刻む練習用。軽いブリッジミュートから始める。'},
- {id:'song_stand',name:'Stand By Me – ソウル',song:'Ben E. King「Stand By Me」',sub:2,notes:['↓','—','×','↑','—','↑','↓','↑'],accent:[2,6],bpm:95,desc:'ミュートと裏拍を使うソウル風の簡略伴奏。',url:'https://goodguitarist.com/youtube-post/stand-by-me-guitar-tutorial-ben-e-king/'},
- {id:'song_leaves',name:'枯葉 – ジャズ伴奏',song:'Autumn Leaves（枯葉）',sub:3,notes:['↓','—','—','↓','—','—','↓','—','—','↓','—','—'],accent:[3,9],bpm:85,desc:'4分の短いコードを刻むジャズ伴奏の基礎。2・4拍を感じ、3連のグリッドでスウィングを意識。',url:'https://www.jazzguitar.be/blog/autumn-leaves-chords/'},
- {id:'song_canon',name:'パッヘルベルのカノン – アルペジオ',song:'パッヘルベル「カノン」',sub:2,notes:['低','中','高','中','低','中','高','中'],accent:[0,4],bpm:70,desc:'原曲は弦楽曲。ギターでコードの構成音を順に弾く練習用の分散和音。'},
- {id:'song_zen',name:'前前前世 – ポップロック',song:'RADWIMPS「前前前世」',sub:2,notes:['↓','↓','↓','↑','↓','↓','↓','↑'],accent:[2,6],bpm:115,desc:'疾走感のあるロックを想定した簡易ストローク。低音弦のダウンを中心に刻む。'},
- {id:'song_zombie',name:'Zombie – オルタナロック',song:'The Cranberries「Zombie」',sub:2,notes:['↓','—','↓','↑','↓','—','↓','↑'],accent:[0,4],bpm:80,desc:'低音をしっかり鳴らすロック伴奏の基本練習。'},
- {id:'song_watch',name:'All Along the Watchtower – ロック',song:'Bob Dylan「All Along the Watchtower」',sub:2,notes:['↓','↑','↓','—','↓','↑','↓','—'],accent:[2,6],bpm:90,desc:'短調の循環を歯切れよく弾く練習。'}
-);
-const rhythmSuggestions={basic:'song_twist',pop:'song_let',minorpop:'song_wild',royal:'song_aimyon',fifties:'song_stand',circle:'song_leaves',canon:'song_canon',altpop:'song_zen',minbasic:'basic8',minpop:'song_zombie',minloop:'song_watch',mincircle:'shuffle'};
-let rhythmPrefs={bpm:90,pattern:'basic8',click:'beat',volume:65};
-try{Object.assign(rhythmPrefs,JSON.parse(localStorage.getItem('gtmRhythm1'))||{})}catch(e){}
-function clampBpm(x){return Math.max(40,Math.min(200,Math.round(Number(x)||90)))}
-rhythmPrefs.bpm=clampBpm(rhythmPrefs.bpm);rhythmPrefs.volume=Math.max(0,Math.min(100,Number(rhythmPrefs.volume)||0));if(!rhythmPatterns.some(p=>p.id===rhythmPrefs.pattern))rhythmPrefs.pattern='basic8';if(!['beat','sub','guide'].includes(rhythmPrefs.click))rhythmPrefs.click='beat';
-let lastSuggestedPreset=null,rhythmOpen=false,audioCtx=null,metroMaster=null,metroRunning=false,metroPending=false,generation=0,schedulerId=null,paintId=null,startAt=0,nextAt=0,nextSlot=0,playingUnit=0,playingSub=1,activeClickSources=new Set(),lastSlot=-1;
-const pattern=()=>rhythmPatterns.find(p=>p.id===rhythmPrefs.pattern)||rhythmPatterns[0];
-function saveRhythm(){try{localStorage.setItem('gtmRhythm1',JSON.stringify(rhythmPrefs))}catch(e){}}
-function metroMessage(s){$('metroStatus').textContent=s;$('metroToggle').title=s||'クリックを再生・停止'}
-function drawRhythm(){const p=pattern(),pr=currentPreset(),rec=pr&&rhythmSuggestions[pr[0]];
- $('rhythmPattern').value=p.id;$('metroBpm').value=rhythmPrefs.bpm;$('tempoSlider').value=rhythmPrefs.bpm;$('tempoLarge').textContent=rhythmPrefs.bpm+' BPM';$('metroSub').value=rhythmPrefs.click;$('metroVolume').value=rhythmPrefs.volume;
- $('rhythmContext').textContent=pr?'選択中の進行：'+pr[1]+'（練習用パターン）':'定番進行を選ぶと、おすすめのパターンを表示できます。';
- $('rhythmRecommended').hidden=!rec;$('rhythmRecommended').textContent=rec?'参考曲：'+(rhythmPatterns.find(x=>x.id===rec).song||rhythmPatterns.find(x=>x.id===rec).name):'';
- $('rhythmNote').textContent=p.desc+'　※原曲の完全コピーではなく、練習用の1小節です。';const ref=$('rhythmReference');ref.hidden=!p.song;ref.textContent=p.song?'参考曲：'+p.song:'';if(p.url){const a=document.createElement('a');a.href=p.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='奏法の参考レッスン';ref.appendChild(a)}
- const c=p.sub===4?['','e','&','a']:p.sub===3?['','trip','let']:p.sub===2?['','&']:[''];
- $('rhythmGrid').innerHTML=Array.from({length:4},(_,b)=>'<div class="rhythmbeat" data-beat="'+b+'"><div class="rhythmbeathead">'+(b+1)+' 拍</div><div class="rhythmslots" style="grid-template-columns:repeat('+p.sub+',minmax(0,1fr))">'+Array.from({length:p.sub},(_,i)=>{const j=b*p.sub+i,n=p.notes[j];return '<div class="rhythmslot'+(p.accent.includes(j)?' accent':'')+(n==='—'?' rest':'')+'" data-slot="'+j+'"><span class="rhythmcount">'+(i?c[i]:b+1)+'</span><span class="rhythmstroke">'+n+'</span></div>'}).join('')+'</div></div>').join('');
- lastSlot=-1;saveRhythm();
-}
-function setRhythmView(open){rhythmOpen=open;$('rhythmView').hidden=!open;$('theoryWorkspace').hidden=open;$('mode').hidden=open;$('showTheory').classList.toggle('active',!open);$('showRhythm').classList.toggle('active',open);$('showTheory').setAttribute('aria-pressed',String(!open));$('showRhythm').setAttribute('aria-pressed',String(open));if(open){const pr=currentPreset(),id=pr&&rhythmSuggestions[pr[0]];if(id&&pr[0]!==lastSuggestedPreset){lastSuggestedPreset=pr[0];changeRhythm({pattern:id,bpm:rhythmPatterns.find(p=>p.id===id).bpm,click:'guide'})}else drawRhythm()}else{render();requestAnimationFrame(applyZoom)}}
-function setTransport(){ $('metroToggle').textContent=metroRunning?'■ 停止':metroPending?'準備中':'▶ 再生';$('metroToggle').classList.toggle('playing',metroRunning);$('metroToggle').setAttribute('aria-pressed',String(metroRunning));}
-function markSlot(slot){if(slot===lastSlot)return;lastSlot=slot;const sub=playingSub||pattern().sub,beat=slot<0?-1:Math.floor(slot/sub);
- $('metroDots').querySelectorAll('[data-dot]').forEach(e=>e.classList.toggle('now',Number(e.dataset.dot)===beat));
- $('rhythmGrid').querySelectorAll('[data-slot]').forEach(e=>e.classList.toggle('now',Number(e.dataset.slot)===slot));
- $('rhythmGrid').querySelectorAll('[data-beat]').forEach(e=>e.classList.toggle('beat-now',Number(e.dataset.beat)===beat));
-}
-function tickAt(when,kind){const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=kind===0?1400:kind===1?960:680;const level=kind===0?.34:kind===1?.22:.12;gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(level,when+.003);gain.gain.exponentialRampToValueAtTime(.0001,when+.045);osc.connect(gain);gain.connect(metroMaster);activeClickSources.add(osc);osc.onended=()=>{activeClickSources.delete(osc);osc.disconnect();gain.disconnect()};osc.start(when);osc.stop(when+.05)}
-function schedule(){if(!metroRunning||!audioCtx||audioCtx.state!=='running')return;const now=audioCtx.currentTime;
- // Never play a catch-up burst when the browser has been throttled.
- if(nextAt<now-.05){const skipped=Math.ceil((now-nextAt)/playingUnit);nextAt+=skipped*playingUnit;nextSlot=(nextSlot+skipped)%(4*playingSub)}
- while(nextAt<now+.13){const i=nextSlot;if(rhythmPrefs.click==='guide'){const p=pattern(),n=p.notes[i];if(n!=='—')tickAt(Math.max(now+.002,nextAt),p.accent.includes(i)?0:n==='↑'||n==='高'?2:n==='×'?2:1)}else if(i%playingSub===0||rhythmPrefs.click==='sub')tickAt(Math.max(now+.002,nextAt),i===0?0:i%playingSub===0?1:2);nextAt+=playingUnit;nextSlot=(nextSlot+1)%(4*playingSub)}
-}
-function paintMetro(){if(!metroRunning)return;const elapsed=audioCtx.currentTime-startAt;if(elapsed>=0)markSlot(Math.floor(elapsed/playingUnit)%(4*playingSub));paintId=requestAnimationFrame(paintMetro)}
-function stopMetro(clearMessage=true){generation++;metroRunning=false;metroPending=false;clearInterval(schedulerId);cancelAnimationFrame(paintId);schedulerId=null;paintId=null;for(const o of activeClickSources){try{o.stop()}catch(e){}}activeClickSources.clear();lastSlot=-2;markSlot(-1);setTransport();if(clearMessage)metroMessage('')}
-async function startMetro(){if(metroRunning||metroPending)return;const token=++generation;metroPending=true;setTransport();try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw Error('Web Audio 非対応');if(!audioCtx||audioCtx.state==='closed'){audioCtx=new Audio();metroMaster=audioCtx.createGain();metroMaster.connect(audioCtx.destination)}await audioCtx.resume();if(token!==generation)return;if(audioCtx.state!=='running')throw Error('音声を開始できません');metroMaster.gain.value=rhythmPrefs.volume/100;playingSub=pattern().sub;playingUnit=60/rhythmPrefs.bpm/playingSub;startAt=audioCtx.currentTime+.06;nextAt=startAt;nextSlot=0;metroPending=false;metroRunning=true;setTransport();metroMessage('');schedule();schedulerId=setInterval(schedule,25);paintMetro()}catch(e){if(token===generation){stopMetro(false);metroMessage('音声を開始できません。音量を確認して再生を押してください。');$('metroToggle').textContent='▶ 再試行'}}}
-function changeRhythm(patch){const restart=metroRunning||metroPending;if(restart)stopMetro();Object.assign(rhythmPrefs,patch);drawRhythm();if(restart)startMetro()}
-$('rhythmPattern').innerHTML='<optgroup label="参考曲から選ぶ">'+rhythmPatterns.filter(p=>p.song).map(p=>'<option value="'+p.id+'">'+p.name+'</option>').join('')+'</optgroup><optgroup label="基本パターン">'+rhythmPatterns.filter(p=>!p.song).map(p=>'<option value="'+p.id+'">'+p.name+'</option>').join('')+'</optgroup>';
-$('showTheory').onclick=()=>setRhythmView(false);$('showRhythm').onclick=()=>setRhythmView(true);$('metroToggle').onclick=()=>metroRunning||metroPending?stopMetro():startMetro();
-$('metroBpm').onchange=()=>changeRhythm({bpm:clampBpm($('metroBpm').value)});$('tempoSlider').oninput=()=>{$('metroBpm').value=$('tempoSlider').value;$('tempoLarge').textContent=$('tempoSlider').value+' BPM'};$('tempoSlider').onchange=()=>changeRhythm({bpm:clampBpm($('tempoSlider').value)});
-$('metroMinus').onclick=()=>changeRhythm({bpm:clampBpm(rhythmPrefs.bpm-5)});$('metroPlus').onclick=()=>changeRhythm({bpm:clampBpm(rhythmPrefs.bpm+5)});
-$('rhythmPattern').onchange=()=>{const p=rhythmPatterns.find(p=>p.id===$('rhythmPattern').value);if(p)changeRhythm({pattern:p.id,...(p.song?{bpm:p.bpm,click:'guide'}:{})})};$('metroSub').onchange=()=>changeRhythm({click:$('metroSub').value});$('metroVolume').oninput=()=>{rhythmPrefs.volume=Number($('metroVolume').value);if(metroMaster)metroMaster.gain.value=rhythmPrefs.volume/100;saveRhythm()};
-$('rhythmRecommended').onclick=()=>{const pr=currentPreset(),id=pr&&rhythmSuggestions[pr[0]];if(id){lastSuggestedPreset=pr[0];changeRhythm({pattern:id,bpm:rhythmPatterns.find(p=>p.id===id).bpm,click:'guide'})}};
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&(metroRunning||metroPending))stopMetro()});window.addEventListener('pagehide',()=>stopMetro());drawRhythm();setTransport();
+$('scale').onclick=()=>{state.showScale=!state.showScale;render()};$('degree').onclick=()=>{state.degree=wrap(state.degree+1,3);render()};function changeZoom(n){state.zoom=Math.min(3,Math.max(.5,n));applyZoom();try{localStorage.setItem('gtm1',JSON.stringify(state))}catch(e){}}$('minus').onclick=()=>changeZoom(state.zoom-.25);$('plus').onclick=()=>changeZoom(state.zoom+.25);$('fit').onclick=()=>changeZoom(1);$('jump0').onclick=()=>jump(0);$('jump12').onclick=()=>jump(12);window.addEventListener('resize',render);render();
+
 </script></body></html>
