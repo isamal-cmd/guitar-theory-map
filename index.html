@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Guitar Theory Map V2.0</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Guitar Theory Map V2.1</title>
 <style>
 :root{color-scheme:dark;--bg:#111820;--panel:#1b2530;--control:#263441;--line:#425361;--text:#edf3f7;--muted:#a9bbc9;--active:#245f9b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui,-apple-system,sans-serif}
@@ -61,8 +61,71 @@ tr[data-i]{cursor:pointer}tr.sel{background:var(--active)}tr:last-child td{borde
  .boardcontrols{gap:4px 6px;margin-top:4px}.boardcontrols button{min-height:29px;padding:3px 5px;font-size:11px}.stringfilters button{min-width:27px}.stringfilters{gap:2px}
 }
 @media(max-width:380px){.tonechip{padding:3px 5px;font-size:11px}.legend strong{font-size:14px}.chords button{font-size:12px}.boardcontrols{gap:4px}}
+/* Metronome: independent of the theory map */
+.header-actions{display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+#metroToggle{white-space:nowrap;font-size:12px}
+#metroToggle.playing{border-color:#6ac0a2;color:#baf5de}
+.metro-panel{margin:0 0 7px;padding:10px 12px;display:grid;gap:9px}
+.metro-top,.metro-controls,.metro-gap,.metro-presets,.metro-beat-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.metro-top{justify-content:space-between}
+.metro-title{font-size:14px;font-weight:700}
+.metro-status{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.metro-controls>label,.metro-gap>label{display:flex;align-items:center;gap:4px;color:var(--muted);font-size:12px;white-space:nowrap}
+.metro-panel input[type=number]{background:#151f29;color:var(--text);border:1px solid var(--line);border-radius:6px;font:inherit;min-height:36px;padding:5px 4px;width:58px;text-align:center;font-variant-numeric:tabular-nums}
+.metro-panel #metroBpm{font-size:21px;font-weight:700;width:72px}
+.metro-panel select{font-size:13px;max-width:100%}
+.metro-panel input[type=range]{width:88px;accent-color:#78baff}
+.metro-panel input[type=checkbox]{accent-color:#78baff}
+.metro-panel input:focus-visible{outline:2px solid #9bd3ff;outline-offset:1px}
+.metro-start{min-width:84px!important;background:#245f9b;border-color:#6ca9e0;font-weight:700}
+.metro-start.running{background:#673c3d;border-color:#cb7777}
+.metro-beats{display:grid;grid-template-columns:repeat(var(--beat-count,4),minmax(0,1fr));gap:5px;max-width:620px}
+.metro-beat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;min-height:48px;padding:4px 2px;font-size:13px;font-weight:700;border-width:1px;background:#263441;min-width:0}
+.metro-beat small{font-size:10px;font-weight:600;line-height:1.2}
+.metro-beat.accent{background:#805d2c;border-color:#d6af60;color:#fff1c9}
+.metro-beat.mute{background:#18212a;border-color:#495661;color:#a3afba}
+.metro-beat.current{outline:2px solid #a2e9ff;outline-offset:1px;box-shadow:0 0 0 2px #151f29 inset}
+.metro-beat-head{justify-content:space-between;max-width:620px}
+.metro-hint{color:var(--muted);font-size:11px;line-height:1.4}
+.metro-presets button{font-size:11px;min-height:29px;padding:3px 7px}
+.metro-gap{border-top:1px solid #364653;padding-top:7px}
+.metro-gap input[type=number]{width:48px;min-height:31px}
+.metro-gap .metro-gap-mode{min-height:32px}
+#metroVisualLabel{white-space:normal}
+@media(orientation:landscape) and (max-height:550px){
+ .metro-panel{padding:6px 8px;gap:6px}
+ .metro-panel button,.metro-panel select,.metro-panel input[type=number]{min-height:30px;padding-top:3px;padding-bottom:3px}
+ .metro-beat{min-height:37px}
+}
+@media(max-width:420px){.metro-panel{padding:8px}.metro-controls{gap:4px}.metro-title{font-size:13px}.metro-panel select{max-width:145px}.header-actions{gap:3px}.header h1{font-size:14px}.metro-panel #metroBpm{width:63px}}
 </style></head><body><main>
-<header class="header"><h1>Guitar Theory Map <small>V2.0</small></h1><button id="mode" class="mode">＋任意コード</button></header>
+<header class="header"><h1>Guitar Theory Map <small>V2.1</small></h1><div class="header-actions"><button id="metroToggle" aria-expanded="false" aria-controls="metroPanel">メトロノーム</button><button id="mode" class="mode">＋任意コード</button></div></header>
+<section id="metroPanel" class="panel metro-panel" aria-label="メトロノーム" hidden>
+ <div class="metro-top"><strong class="metro-title">メトロノーム</strong><span id="metroStatus" class="metro-status" role="status">停止中</span></div>
+ <div class="metro-controls">
+  <button id="metroStart" class="metro-start">▶ 開始</button>
+  <button id="metroMinus" aria-label="BPMを1下げる">−</button>
+  <label><input id="metroBpm" type="number" min="30" max="300" step="1" value="80" inputmode="numeric" aria-label="テンポ BPM"> BPM</label>
+  <button id="metroPlus" aria-label="BPMを1上げる">＋</button>
+  <button id="metroTap" title="拍に合わせて数回押す">TAP</button>
+  <label>拍子 <select id="metroMeter" aria-label="拍子"><option value="2">2/4</option><option value="3">3/4</option><option value="4" selected>4/4</option><option value="5">5/4</option><option value="6">6/4</option><option value="7">7/4</option></select></label>
+  <label>刻み <select id="metroSub" aria-label="クリックの刻み"><option value="1">4分</option><option value="2">8分</option><option value="3">3連</option><option value="4">16分</option><option value="off">裏拍のみ</option><option value="shuffle">8分シャッフル</option></select></label>
+  <label>音色 <select id="metroSound" aria-label="クリックの音色"><option value="click">電子クリック</option><option value="snare">スネア</option><option value="hat">ハイハット</option><option value="kit">スネア＋ハイハット</option></select></label>
+  <label>音量 <input id="metroVol" type="range" min="0" max="100" value="65" aria-label="クリック音量"></label>
+ </div>
+ <div>
+  <div class="metro-beat-head"><span class="metro-hint">拍を押して切替：強 → 弱 → 無</span><div class="metro-presets"><button id="metroAll">通常</button><button id="metroBack">2・4拍</button><button id="metroFirst">1拍目</button><button id="metroBlues" title="4/4・シャッフル・2/4拍にスネア">ブルース</button></div></div>
+  <div id="metroBeats" class="metro-beats" aria-label="拍ごとのアクセント設定"></div>
+ </div>
+ <div class="metro-gap">
+  <label>消音練習 <select id="metroGapMode" class="metro-gap-mode"><option value="off">OFF</option><option value="fixed">小節ごと</option><option value="random">ランダム拍</option></select></label>
+  <label id="metroPlayLabel" hidden>鳴らす <input id="metroPlay" type="number" min="1" max="16" value="2" inputmode="numeric"> 小節</label>
+  <label id="metroMuteLabel" hidden>無音 <input id="metroMute" type="number" min="1" max="16" value="2" inputmode="numeric"> 小節</label>
+  <label id="metroChanceLabel" hidden>消音率 <select id="metroChance"><option value="25">25%</option><option value="50" selected>50%</option><option value="75">75%</option></select></label>
+  <label id="metroVisualLabel"><input id="metroVisual" type="checkbox"> 無音練習中は拍表示を隠す</label>
+ </div>
+</section>
+
 <div id="theoryWorkspace" class="workspace"><div class="practice">
 <div id="chords" class="chords" aria-label="ダイアトニックコード"></div>
 
@@ -154,4 +217,177 @@ $('stringFilters').onclick=e=>{const b=e.target.closest('[data-string]');if(!b)r
 $('preset').onchange=()=>{state.preset=$('preset').value;state.step=0;state.mode='dia';const p=currentPreset();if(p)state.selected=p[2][0];render()};$('prevStep').onclick=()=>chooseStep(state.step-1);$('nextStep').onclick=()=>chooseStep(state.step+1);$('sequence').onclick=e=>{const t=e.target.closest('[data-step]');if(t)chooseStep(Number(t.dataset.step))};for(const id of ['chords','table'])$(id).onclick=e=>{const t=e.target.closest('[data-i]');if(t)selectChord(Number(t.dataset.i))};
 $('scale').onclick=()=>{state.showScale=!state.showScale;render()};$('degree').onclick=()=>{state.degree=wrap(state.degree+1,3);render()};function changeZoom(n){state.zoom=Math.min(3,Math.max(.5,n));applyZoom();try{localStorage.setItem('gtm1',JSON.stringify(state))}catch(e){}}$('minus').onclick=()=>changeZoom(state.zoom-.25);$('plus').onclick=()=>changeZoom(state.zoom+.25);$('fit').onclick=()=>changeZoom(1);$('jump0').onclick=()=>jump(0);$('jump12').onclick=()=>jump(12);window.addEventListener('resize',render);render();
 
+/* V2.1 metronome. Web Audio uses pre-scheduled audio-clock events, not UI timer click playback. */
+(()=>{
+'use strict';
+const el=id=>document.getElementById(id);
+const defaults={bpm:80,meter:4,sub:'1',sound:'click',beats:[2,1,1,1],volume:65,gap:'off',play:2,mute:2,chance:50,hide:true};
+let cfg={...defaults,beats:defaults.beats.slice()};
+try{const v=JSON.parse(localStorage.getItem('gtm.metro.v1'));if(v&&typeof v==='object')Object.assign(cfg,v)}catch(e){}
+const integer=(value,min,max,fallback)=>value===''||!Number.isFinite(Number(value))?fallback:Math.min(max,Math.max(min,Math.round(Number(value))));
+cfg.bpm=integer(cfg.bpm,30,300,80);cfg.meter=integer(cfg.meter,2,7,4);
+cfg.sub=['1','2','3','4','off','shuffle'].includes(String(cfg.sub))?String(cfg.sub):'1';
+cfg.sound=['click','snare','hat','kit'].includes(cfg.sound)?cfg.sound:'click';
+cfg.volume=integer(cfg.volume,0,100,65);cfg.play=integer(cfg.play,1,16,2);cfg.mute=integer(cfg.mute,1,16,2);
+cfg.chance=[25,50,75].includes(Number(cfg.chance))?Number(cfg.chance):50;
+cfg.gap=['off','fixed','random'].includes(cfg.gap)?cfg.gap:'off';
+cfg.hide=cfg.hide!==false;
+const standard=()=>Array.from({length:cfg.meter},(_,i)=>i===0?2:1);
+cfg.beats=Array.isArray(cfg.beats)?Array.from({length:cfg.meter},(_,i)=>[0,1,2].includes(cfg.beats[i])?cfg.beats[i]:(i?1:2)):standard();
+let ctx,master,noiseBuffer,noiseCtx,running=false,attempt=0,pending=false,poll=0,raf=0,next=0,step=0,beat=0,bar=0,mutedBeat=false,visualQueue=[],sources=new Set(),tapTimes=[];
+const count=()=>cfg.sub==='off'||cfg.sub==='shuffle'?2:Number(cfg.sub);
+const intervalForStep=()=>60/cfg.bpm*(cfg.sub==='shuffle'?(step===0?2/3:1/3):1/count());
+const status=el('metroStatus');
+const save=()=>{try{localStorage.setItem('gtm.metro.v1',JSON.stringify(cfg))}catch(e){}};
+function renderPads(){
+ const wrap=el('metroBeats');wrap.style.setProperty('--beat-count',cfg.meter);
+ wrap.replaceChildren(...cfg.beats.map((v,i)=>{
+  const b=document.createElement('button');b.type='button';b.dataset.beat=String(i);b.className='metro-beat '+(['mute','normal','accent'][v]);
+  b.setAttribute('aria-label',(i+1)+'拍目 '+['無音','弱音','強音'][v]+'（切替）');
+  b.innerHTML='<span>'+(i+1)+'</span><small>'+['無','弱','強'][v]+'</small>';return b;
+ }));
+}
+function renderGap(){
+ const fixed=cfg.gap==='fixed',random=cfg.gap==='random';
+ el('metroPlayLabel').hidden=!fixed;el('metroMuteLabel').hidden=!fixed;el('metroChanceLabel').hidden=!random;el('metroVisualLabel').hidden=cfg.gap==='off';
+}
+function renderRunning(){
+ const b=el('metroStart');b.textContent=running?'■ 停止':pending?'起動中…':'▶ 開始';b.classList.toggle('running',running);
+ let t=el('metroToggle');t.textContent=running?'♪ '+cfg.bpm+' BPM':'メトロノーム';t.classList.toggle('playing',running);
+}
+function reflect(){
+ el('metroBpm').value=cfg.bpm;el('metroMeter').value=cfg.meter;el('metroSub').value=cfg.sub;el('metroSound').value=cfg.sound;el('metroVol').value=cfg.volume;el('metroGapMode').value=cfg.gap;
+ el('metroPlay').value=cfg.play;el('metroMute').value=cfg.mute;el('metroChance').value=cfg.chance;el('metroVisual').checked=cfg.hide;
+ renderPads();renderGap();renderRunning();
+}
+function clearVisual(){el('metroBeats').querySelectorAll('.current').forEach(b=>b.classList.remove('current'))}
+function electronicClick(time,kind){
+ // Short percussion-like click. Accents differ in pitch and level; subdivisions are softer.
+ const osc=ctx.createOscillator(),gain=ctx.createGain();
+ const freq=kind===2?1660:kind===1?1100:770,level=kind===2?.40:kind===1?.26:.135;
+ osc.type='sine';osc.frequency.setValueAtTime(freq,time);osc.frequency.exponentialRampToValueAtTime(freq*.76,time+.026);
+ gain.gain.setValueAtTime(.0001,time);gain.gain.exponentialRampToValueAtTime(level,time+.0015);gain.gain.exponentialRampToValueAtTime(.0001,time+.039);
+ osc.connect(gain);gain.connect(master);sources.add(osc);
+ osc.onended=()=>{sources.delete(osc);try{osc.disconnect();gain.disconnect()}catch(e){}};
+ osc.start(time);osc.stop(time+.045);
+}
+// Original synthesized one-shot percussion sounds; no external samples or downloads.
+function whiteNoise(){
+ if(noiseBuffer&&noiseCtx===ctx)return noiseBuffer;
+ noiseCtx=ctx;noiseBuffer=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*.25),ctx.sampleRate);
+ const data=noiseBuffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+ return noiseBuffer;
+}
+function voice(source,nodes,time,duration){
+ sources.add(source);source.onended=()=>{sources.delete(source);for(const node of [source,...nodes]){try{node.disconnect()}catch(e){}}};
+ source.start(time);source.stop(time+duration);
+}
+function envelope(time,amplitude,decay){
+ const gain=ctx.createGain();gain.gain.setValueAtTime(.0001,time);gain.gain.exponentialRampToValueAtTime(amplitude,time+.001);
+ gain.gain.exponentialRampToValueAtTime(.0001,time+decay);return gain;
+}
+function hatAt(time,kind){
+ const noise=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=envelope(time,[.11,.19,.28][kind],[.043,.062,.087][kind]);
+ noise.buffer=whiteNoise();filter.type='highpass';filter.frequency.value=6500;filter.Q.value=.55;
+ noise.connect(filter);filter.connect(gain);gain.connect(master);voice(noise,[filter,gain],time,.10);
+}
+function snareAt(time,kind){
+ const noise=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=envelope(time,[.12,.24,.39][kind],[.07,.10,.14][kind]);
+ noise.buffer=whiteNoise();filter.type='highpass';filter.frequency.value=850;filter.Q.value=.55;
+ noise.connect(filter);filter.connect(gain);gain.connect(master);voice(noise,[filter,gain],time,.15);
+ const body=ctx.createOscillator(),bodyGain=envelope(time,[.045,.09,.15][kind],.07);
+ body.type='triangle';body.frequency.setValueAtTime(195,time);body.frequency.exponentialRampToValueAtTime(125,time+.045);
+ body.connect(bodyGain);bodyGain.connect(master);voice(body,[bodyGain],time,.08);
+}
+function clickAt(time,kind){
+ if(cfg.sound==='click')electronicClick(time,kind);
+ else if(cfg.sound==='snare')snareAt(time,kind);
+ else if(cfg.sound==='hat')hatAt(time,kind);
+ else{hatAt(time,kind===2?1:kind);if(kind===2)snareAt(time,2)}
+}
+function chooseMuted(){
+ if(cfg.gap==='fixed')return bar%(cfg.play+cfg.mute)>=cfg.play;
+ return cfg.gap==='random'&&bar>0&&Math.random()<cfg.chance/100;
+}
+function advance(){
+ if(++step>=count()){step=0;if(++beat>=cfg.meter){beat=0;bar++}}
+}
+function schedule(){
+ if(!running||!ctx)return;
+ const now=ctx.currentTime;
+ // If a browser throttles the JS scheduler, skip stale events instead of playing a burst.
+ if(next<now-.035){
+  for(let skipped=0;next<now+.005&&skipped<4096;skipped++){if(step===0)mutedBeat=chooseMuted();next+=intervalForStep();advance()}
+  if(next<now)next=now+.02;
+ }
+ while(next<now+.12){
+  if(step===0)mutedBeat=chooseMuted();
+  const strength=cfg.beats[beat]??1,off=cfg.sub==='off';
+  const permitted=!mutedBeat&&strength!==0&&(!off||step===1);
+  if(permitted&&next>=now)clickAt(next,step===0||off?strength:0);
+  if(step===0||off&&step===1)visualQueue.push({time:next,beat,bar,muted:mutedBeat});
+  next+=intervalForStep();advance();
+ }
+}
+function visualize(){
+ if(!running)return;
+ let item;while(visualQueue.length&&visualQueue[0].time<=ctx.currentTime+.012)item=visualQueue.shift();
+ if(item){
+  clearVisual();const hide=item.muted&&cfg.hide;
+  status.textContent=hide?'無音区間':(item.bar+1)+'小節 · '+(item.beat+1)+'拍'+(item.muted?' · 無音':'');
+  if(!hide)el('metroBeats').querySelector('[data-beat="'+item.beat+'"]')?.classList.add('current');
+ }
+ raf=requestAnimationFrame(visualize);
+}
+function shutdown(){
+ attempt++;pending=false;running=false;clearInterval(poll);cancelAnimationFrame(raf);poll=raf=0;visualQueue=[];clearVisual();
+ if(master&&ctx){try{master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setValueAtTime(0,ctx.currentTime);master.disconnect()}catch(e){}}
+ for(const src of sources){try{src.stop()}catch(e){}}sources.clear();master=null;status.textContent='停止中';renderRunning();
+}
+async function start(){
+ if(running||pending)return;pending=true;let id=++attempt;renderRunning();
+ try{
+  const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw new Error('unsupported');
+  if(!ctx||ctx.state==='closed')ctx=new Audio({latencyHint:'interactive'});
+  if(ctx.state!=='running')await ctx.resume();
+  if(id!==attempt)return;
+  if(ctx.state!=='running')throw new Error('audio not available');
+  master=ctx.createGain();master.gain.value=cfg.volume/100;master.connect(ctx.destination);
+  pending=false;running=true;next=ctx.currentTime+.06;step=beat=bar=0;mutedBeat=false;visualQueue=[];status.textContent='開始';renderRunning();
+  schedule();poll=setInterval(schedule,25);raf=requestAnimationFrame(visualize);
+ }catch(e){if(id===attempt){shutdown();status.textContent='音声を開始できません。もう一度お試しください。'}}
+}
+function restart(){if(running||pending){shutdown();start()}}
+function setBpm(value){cfg.bpm=integer(value,30,300,cfg.bpm);el('metroBpm').value=cfg.bpm;save();renderRunning()}
+function setBeats(pattern){cfg.beats=pattern;renderPads();save()}
+el('metroToggle').onclick=()=>{
+ const panel=el('metroPanel');panel.hidden=!panel.hidden;el('metroToggle').setAttribute('aria-expanded',String(!panel.hidden));if(typeof applyZoom==='function')applyZoom();
+};
+el('metroStart').onclick=()=>running||pending?shutdown():start();
+el('metroMinus').onclick=()=>setBpm(cfg.bpm-1);el('metroPlus').onclick=()=>setBpm(cfg.bpm+1);
+el('metroBpm').addEventListener('change',e=>setBpm(e.target.value));
+el('metroBpm').addEventListener('keydown',e=>{if(e.key==='Enter'){setBpm(e.target.value);e.target.blur()}});
+el('metroTap').onclick=()=>{
+ const now=performance.now();if(tapTimes.length&&now-tapTimes.at(-1)>2500)tapTimes=[];tapTimes.push(now);if(tapTimes.length>5)tapTimes.shift();
+ if(tapTimes.length>1)setBpm(60000*(tapTimes.length-1)/(now-tapTimes[0]));
+};
+el('metroMeter').onchange=e=>{cfg.meter=integer(e.target.value,2,7,4);cfg.beats=Array.from({length:cfg.meter},(_,i)=>cfg.beats[i]??1);renderPads();save();restart()};
+el('metroSub').onchange=e=>{cfg.sub=e.target.value;save();restart()};
+el('metroSound').onchange=e=>{cfg.sound=e.target.value;save()};
+el('metroVol').oninput=e=>{cfg.volume=integer(e.target.value,0,100,65);if(master&&ctx)master.gain.setTargetAtTime(cfg.volume/100,ctx.currentTime,.01);save()};
+el('metroBeats').onclick=e=>{const b=e.target.closest('[data-beat]');if(b){let i=Number(b.dataset.beat);cfg.beats[i]=(cfg.beats[i]+2)%3;renderPads();save()}};
+el('metroAll').onclick=()=>setBeats(standard());
+el('metroBack').onclick=()=>setBeats(Array.from({length:cfg.meter},(_,i)=>i===1||i===3?2:0));
+el('metroFirst').onclick=()=>setBeats(Array.from({length:cfg.meter},(_,i)=>i===0?2:0));
+el('metroBlues').onclick=()=>{cfg.meter=4;cfg.sub='shuffle';cfg.sound='kit';cfg.beats=[1,2,1,2];reflect();save();restart()};
+el('metroGapMode').onchange=e=>{cfg.gap=e.target.value;renderGap();save();restart()};
+for(const [id,key] of [['metroPlay','play'],['metroMute','mute']])el(id).onchange=e=>{cfg[key]=integer(e.target.value,1,16,cfg[key]);e.target.value=cfg[key];save();restart()};
+el('metroChance').onchange=e=>{cfg.chance=Number(e.target.value);save();restart()};
+el('metroVisual').onchange=e=>{cfg.hide=e.target.checked;save()};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!el('metroPanel').hidden&&!e.target.closest('input,select,button,textarea,[contenteditable]')){e.preventDefault();running||pending?shutdown():start()}});
+window.addEventListener('pagehide',shutdown);
+// Audio interruptions, e.g. mobile app changes, must not leave a misleading running indicator.
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&running&&ctx.state!=='running')shutdown()});
+reflect();
+})();
 </script></body></html>
